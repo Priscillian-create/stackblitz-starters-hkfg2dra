@@ -1,0 +1,4805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pa Gerry's Mart - Fresh Groceries Delivered</title>
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="https://i.pinimg.com/736x/63/15/18/631518d0aa45752239020db061b57b5c.jpg">
+  <meta name="theme-color" content="#065f46">
+  <meta name="theme-color" content="#065f46">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pa Gerry's">
+<link rel="apple-touch-icon" href="icons/icon-192x192.png">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  
+  <!-- Custom Styles -->
+  <style>
+    :root {
+      --primary: #065f46;
+      --primary-light: #10b981;
+      --secondary: #f59e0b;
+      --dark: #1f2937;
+      --light: #f3f4f6;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    
+    body.dark-mode {
+      background-color: #1a202c;
+      color: #e2e8f0;
+    }
+    
+    .dark-mode .bg-white {
+      background-color: #2d3748;
+    }
+    
+    .dark-mode .text-gray-800 {
+      color: #e2e8f0;
+    }
+    
+    .dark-mode .text-gray-600 {
+      color: #cbd5e0;
+    }
+    
+    .dark-mode .text-gray-700 {
+      color: #e2e8f0;
+    }
+    
+    .dark-mode .bg-green-50 {
+      background-color: #1a2e2a;
+    }
+    
+    .dark-mode .bg-green-100 {
+      background-color: #064e3b;
+    }
+    
+    .dark-mode .border-green-300 {
+      border-color: #065f46;
+    }
+    
+    .dark-mode .bg-gray-100 {
+      background-color: #2d3748;
+    }
+    
+    .dark-mode .bg-yellow-100 {
+      background-color: #78350f;
+    }
+    
+    .dark-mode .bg-red-100 {
+      background-color: #7f1d1d;
+    }
+    
+    .animate-bounce-slow {
+      animation: bounce 3s infinite;
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    
+    /* Cart Sidebar */
+    #cartSidebar {
+      transition: transform 0.3s ease-in-out;
+      transform: translateX(100%);
+      z-index: 999;
+    }
+    
+    #cartSidebar.open {
+      transform: translateX(0);
+    }
+    
+    /* Wishlist Sidebar */
+    #wishlistSidebar {
+      transition: transform 0.3s ease-in-out;
+      transform: translateX(100%);
+      z-index: 998;
+    }
+    
+    #wishlistSidebar.open {
+      transform: translateX(0);
+    }
+    
+    /* Product hover effect */
+    .product-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    /* Category button active state */
+    .categoryBtn.active {
+      background-color: var(--primary);
+      color: white;
+    }
+    
+    /* Wishlist button */
+    .wishlist-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      z-index: 10;
+    }
+    
+    .dark-mode .wishlist-btn {
+      background: rgba(45, 55, 72, 0.8);
+    }
+    
+    .wishlist-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+    
+    .wishlist-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+    
+    /* Countdown timer */
+    .countdown {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    
+    .countdown-item {
+      background: var(--primary);
+      color: white;
+      border-radius: 5px;
+      padding: 5px 10px;
+      text-align: center;
+      min-width: 40px;
+    }
+    
+    /* Notification */
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: white;
+      border-left: 4px solid var(--primary);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      padding: 16px;
+      border-radius: 4px;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      transform: translateX(120%);
+      transition: transform 0.3s ease;
+    }
+    
+    .dark-mode .notification {
+      background: #2d3748;
+    }
+    
+    .notification.show {
+      transform: translateX(0);
+    }
+    
+    .notification-icon {
+      margin-right: 12px;
+      color: var(--primary);
+    }
+    
+    /* Loading skeleton */
+    .skeleton {
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 200% 100%;
+      animation: loading 1.5s infinite;
+    }
+    
+    .dark-mode .skeleton {
+      background: linear-gradient(90deg, #2d3748 25%, #4a5568 50%, #2d3748 75%);
+      background-size: 200% 100%;
+    }
+    
+    @keyframes loading {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    
+    /* Price filter */
+    .price-slider {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 5px;
+      background: #d3d3d3;
+      outline: none;
+    }
+    
+    .price-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--primary);
+      cursor: pointer;
+    }
+    
+    .price-slider::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--primary);
+      cursor: pointer;
+    }
+    
+    /* Tab styles */
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    .tab-button.active {
+      border-bottom: 3px solid var(--primary);
+      color: var(--primary);
+    }
+    
+    /* Quick view modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      animation: fadeIn 0.3s ease;
+    }
+    
+    .modal.show {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .modal-content {
+      background-color: white;
+      margin: auto;
+      padding: 20px;
+      border-radius: 8px;
+      width: 90%;
+      max-width: 800px;
+      max-height: 90vh;
+      overflow-y: auto;
+      animation: slideIn 0.3s ease;
+    }
+    
+    .dark-mode .modal-content {
+      background-color: #2d3748;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes slideIn {
+      from { transform: translateY(-50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    
+    /* Image zoom */
+    .zoom-container {
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    
+    .zoom-container img {
+      transition: transform 0.3s ease;
+    }
+    
+    .zoom-container.zoomed img {
+      transform: scale(1.5);
+      cursor: zoom-out;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      /* Hero section - side by side layout */
+      .hero-section {
+        flex-direction: row;
+        flex-wrap: wrap;
+      }
+      
+      .hero-text {
+        text-align: center;
+        margin-bottom: 2rem;
+        width: 100%;
+      }
+      
+      .hero-image {
+        width: 100%;
+      }
+      
+      /* Features section - all in one row */
+      .features-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+      }
+      
+      .feature-item {
+        text-align: center;
+      }
+      
+      .feature-item h3 {
+        font-size: 0.8rem;
+      }
+      
+      .feature-item p {
+        font-size: 0.7rem;
+      }
+      
+      .feature-icon {
+        width: 2rem;
+        height: 2rem;
+      }
+      
+      /* Products grid - 2 columns */
+      .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .product-card {
+        width: 100%;
+      }
+      
+      .countdown {
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+      
+      .countdown-item {
+        min-width: 35px;
+        padding: 3px 5px;
+        font-size: 0.8rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      /* For very small screens, stack features vertically */
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    /* Payment icons */
+    .payment-icons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 20px 0;
+    }
+    
+    .payment-icon {
+      height: 40px;
+      filter: grayscale(100%);
+      transition: filter 0.3s ease;
+    }
+    
+    .payment-icon:hover {
+      filter: grayscale(0%);
+    }
+    
+    .dark-mode .payment-icon {
+      filter: brightness(0) invert(1);
+    }
+    
+    .dark-mode .payment-icon:hover {
+      filter: brightness(1);
+    }
+  </style>
+</head>
+<body class="bg-green-50 text-gray-800">
+  <!-- Notification -->
+  <div id="notification" class="notification">
+    <div class="notification-icon">
+      <i class="fas fa-check-circle"></i>
+    </div>
+    <div>
+      <p id="notification-text" class="font-medium">Item added to cart!</p>
+    </div>
+  </div>
+  
+  <!-- Header -->
+  <header class="bg-white shadow-md sticky top-0 z-20">
+    <div class="container mx-auto px-4 py-3">
+      <div class="flex justify-between items-center">
+        <div class="flex items-center">
+          <button id="menuBtn" class="md:hidden mr-3 text-gray-700">
+            <i class="fas fa-bars text-xl"></i>
+          </button>
+          <h1 class="text-2xl font-bold text-green-800">Pa Gerry's Mart</h1>
+        </div>
+        
+        <div class="hidden md:flex items-center space-x-6">
+          <nav class="flex space-x-6">
+            <a href="#" class="text-green-700 font-semibold">Home</a>
+            <a href="#products" class="hover:text-green-700">Products</a>
+            <a href="#deals" class="hover:text-green-700">Deals</a>
+            <a href="#delivery" class="hover:text-green-700">Delivery</a>
+            <a href="#contact" class="hover:text-green-700">Contact</a>
+          </nav>
+          
+          <div class="flex items-center space-x-4">
+            <button id="searchToggle" class="text-gray-600 hover:text-green-700">
+              <i class="fas fa-search"></i>
+            </button>
+            <button id="wishlistBtn" class="relative text-gray-600 hover:text-green-700">
+              <i class="far fa-heart"></i>
+              <span id="wishlistCount" class="absolute -top-2 -right-2 bg-red-600 text-white text-xs rounded-full px-1.5">0</span>
+            </button>
+            <button id="userAccountBtn" class="text-gray-600 hover:text-green-700">
+              <i class="far fa-user"></i>
+            </button>
+            <button id="darkModeToggle" class="text-gray-600 hover:text-green-700">
+              <i class="fas fa-moon"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="flex items-center">
+          <button id="cartBtn" aria-label="Open Cart" class="relative ml-4 p-2 rounded-full bg-green-600 hover:bg-green-700 text-white focus:outline-none">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cartCount" class="absolute -top-1 -right-1 bg-red-600 text-xs rounded-full px-1.5">0</span>
+          </button>
+        </div>
+      </div>
+      
+      <!-- Mobile Search Bar -->
+      <div id="mobileSearch" class="mt-3 md:hidden hidden">
+        <div class="relative">
+          <input type="text" placeholder="Search for groceries..." class="w-full p-2 border border-gray-300 rounded-lg focus:outline-none text-gray-800" />
+          <button class="absolute right-3 top-2.5 text-gray-500">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Desktop Search Bar -->
+    <div id="desktopSearch" class="hidden bg-white py-3 border-t">
+      <div class="container mx-auto px-4">
+        <div class="relative max-w-2xl mx-auto">
+          <input id="searchInput" type="text" placeholder="Search for groceries..." class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none text-gray-800" />
+          <button class="absolute right-3 top-3 text-gray-500">
+            <i class="fas fa-search"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+  
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="fixed inset-0 bg-black bg-opacity-50 z-30 hidden">
+    <div class="bg-white w-64 h-full">
+      <div class="p-4 border-b">
+        <div class="flex justify-between items-center">
+          <h2 class="text-xl font-bold">Menu</h2>
+          <button id="closeMenuBtn" class="text-gray-600">
+            <i class="fas fa-times text-xl"></i>
+          </button>
+        </div>
+      </div>
+      <nav class="p-4">
+        <a href="#" class="block py-2 text-green-700 font-semibold">Home</a>
+        <a href="#products" class="block py-2 hover:text-green-700">Products</a>
+        <a href="#deals" class="block py-2 hover:text-green-700">Deals</a>
+        <a href="#delivery" class="block py-2 hover:text-green-700">Delivery</a>
+        <a href="#contact" class="block py-2 hover:text-green-700">Contact</a>
+        <div class="mt-4 pt-4 border-t">
+          <button id="mobileWishlistBtn" class="flex items-center py-2 w-full text-left">
+            <i class="far fa-heart mr-2"></i> Wishlist
+            <span id="mobileWishlistCount" class="ml-auto bg-red-600 text-white text-xs rounded-full px-1.5">0</span>
+          </button>
+          <button id="mobileAccountBtn" class="flex items-center py-2 w-full text-left">
+            <i class="far fa-user mr-2"></i> My Account
+          </button>
+          <button id="mobileDarkModeToggle" class="flex items-center py-2 w-full text-left">
+            <i class="fas fa-moon mr-2"></i> Dark Mode
+          </button>
+        </div>
+      </nav>
+    </div>
+  </div>
+  
+  <!-- Hero Section -->
+  <section class="py-12 px-4 rounded-b-3xl shadow-md relative z-10 bg-gradient-to-r from-green-600 to-green-800 text-white hero-section">
+    <div class="container mx-auto">
+      <div class="flex flex-row items-center gap-8">
+        <!-- Left: Welcome Message -->
+        <div class="md:w-1/2 text-center md:text-left hero-text">
+          <h1 class="text-3xl md:text-5xl font-bold mb-4">Fresh Quality Every Day</h1>
+          <p class="text-lg mb-4">
+            Welcome to Pa Gerry's Mart - your neighborhood grocery store serving fresh, quality products at affordable prices.
+          </p>
+          <p class="text-md mb-6 text-green-100">
+            Pa Gerry's Mart – Where Convenience Meets Value!
+          </p>
+          
+          <!-- Special Offer Banner -->
+          <div class="bg-yellow-500 text-gray-900 p-3 rounded-lg mb-6 flex items-center justify-between">
+            <div>
+              <p class="font-bold">Flash Sale Today!</p>
+              <p class="text-sm">Up to 30% off on selected items</p>
+            </div>
+            <div class="countdown text-gray-900">
+              <div class="countdown-item">
+                <div id="hours" class="font-bold">12</div>
+                <div class="text-xs">HRS</div>
+              </div>
+              <div class="countdown-item">
+                <div id="minutes" class="font-bold">30</div>
+                <div class="text-xs">MINS</div>
+              </div>
+              <div class="countdown-item">
+                <div id="seconds" class="font-bold">45</div>
+                <div class="text-xs">SECS</div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="flex flex-col sm:flex-row gap-3">
+            <button id="shopNowBtn" class="bg-yellow-500 hover:bg-yellow-600 text-gray-900 font-bold py-3 px-6 rounded-lg transition">
+              Shop Now
+            </button>
+            <button id="viewDealsBtn" class="bg-transparent border-2 border-white hover:bg-white hover:text-green-700 text-white font-bold py-3 px-6 rounded-lg transition">
+              View Deals
+            </button>
+          </div>
+        </div>
+        
+        <!-- Right: Grocery Store Image -->
+        <div class="md:w-1/2 h-96 md:h-full hero-image">
+          <div class="relative h-full">
+            <img src="https://i.pinimg.com/736x/63/15/18/631518d0aa45752239020db061b57b5c.jpg" 
+                 alt="Pa Gerry's Mart Front View" 
+                 class="rounded-lg shadow-lg w-full h-full object-cover" />
+            <div class="absolute -bottom-4 -right-4 bg-white text-green-800 p-3 rounded-lg shadow-lg">
+              <p class="font-bold">Free Delivery</p>
+              <p class="text-sm">On orders above ₦100,000</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Features Section -->
+  <section class="py-8 px-4 bg-white">
+    <div class="container mx-auto">
+      <div class="grid grid-cols-4 md:grid-cols-4 gap-6 features-grid">
+        <div class="text-center feature-item">
+          <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 feature-icon">
+            <i class="fas fa-truck text-green-700 text-2xl"></i>
+          </div>
+          <h3 class="font-semibold">Fast Delivery</h3>
+          <p class="text-sm text-gray-600">Same day delivery</p>
+        </div>
+        <div class="text-center feature-item">
+          <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 feature-icon">
+            <i class="fas fa-shield-alt text-green-700 text-2xl"></i>
+          </div>
+          <h3 class="font-semibold">Secure Payment</h3>
+          <p class="text-sm text-gray-600">100% secure payments</p>
+        </div>
+        <div class="text-center feature-item">
+          <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 feature-icon">
+            <i class="fas fa-undo text-green-700 text-2xl"></i>
+          </div>
+          <h3 class="font-semibold">Easy Returns</h3>
+          <p class="text-sm text-gray-600">30-day return policy</p>
+        </div>
+        <div class="text-center feature-item">
+          <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 feature-icon">
+            <i class="fas fa-headset text-green-700 text-2xl"></i>
+          </div>
+          <h3 class="font-semibold">24/7 Support</h3>
+          <p class="text-sm text-gray-600">Dedicated support</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Shop by Category -->
+  <section id="products" class="container mx-auto px-4 my-10">
+    <div class="flex justify-between items-center mb-6">
+      <h2 class="text-2xl font-bold text-green-700">Shop by Category</h2>
+      <button class="text-green-700 hover:text-green-800 flex items-center">
+        View All <i class="fas fa-arrow-right ml-2"></i>
+      </button>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+      <button data-category="Fruits & Vegetables" class="categoryBtn bg-green-100 hover:bg-green-200 border border-green-300 p-4 rounded-lg transition text-green-800 flex flex-col items-center">
+        <i class="fas fa-apple-alt text-2xl mb-2"></i>
+        <span>Fruits & Vegetables</span>
+      </button>
+      <button data-category="Foodstuffs & Grains" class="categoryBtn bg-green-100 hover:bg-green-200 border border-green-300 p-4 rounded-lg transition text-green-800 flex flex-col items-center">
+        <i class="fas fa-seedling text-2xl mb-2"></i>
+        <span>Foodstuffs & Grains</span>
+      </button>
+      <button data-category="Breakfast & Beverages" class="categoryBtn bg-green-100 hover:bg-green-200 border border-green-300 p-4 rounded-lg transition text-green-800 flex flex-col items-center">
+        <i class="fas fa-coffee text-2xl mb-2"></i>
+        <span>Breakfast & Beverages</span>
+      </button>
+      <button data-category="Cosmetics" class="categoryBtn bg-green-100 hover:bg-green-200 border border-green-300 p-4 rounded-lg transition text-green-800 flex flex-col items-center">
+        <i class="fas fa-spa text-2xl mb-2"></i>
+        <span>Cosmetics</span>
+      </button>
+      <button data-category="Protein & Meat" class="categoryBtn bg-green-100 hover:bg-green-200 border border-green-300 p-4 rounded-lg transition text-green-800 flex flex-col items-center">
+        <i class="fas fa-drumstick-bite text-2xl mb-2"></i>
+        <span>Protein & Meat</span>
+      </button>
+      <button data-category="Snacks & Drinks" class="categoryBtn bg-green-100 hover:bg-green-200 border border-green-300 p-4 rounded-lg transition text-green-800 flex flex-col items-center">
+        <i class="fas fa-wine-bottle text-2xl mb-2"></i>
+        <span>Snacks & Drinks</span>
+      </button>
+      <button data-category="Household Essentials" class="categoryBtn bg-green-100 hover:bg-green-200 border border-green-300 p-4 rounded-lg transition text-green-800 flex flex-col items-center">
+        <i class="fas fa-home text-2xl mb-2"></i>
+        <span>Household Essentials</span>
+      </button>
+      <button data-category="Wines & Spirits" class="categoryBtn bg-green-100 hover:bg-green-200 border border-green-300 p-4 rounded-lg transition text-green-800 flex flex-col items-center">
+        <i class="fas fa-wine-glass-alt text-2xl mb-2"></i>
+        <span>Wines & Spirits</span>
+      </button>
+      <button data-category="All" class="categoryBtn active bg-green-600 text-white p-4 rounded-lg transition flex flex-col items-center">
+        <i class="fas fa-th text-2xl mb-2"></i>
+        <span>Show All</span>
+      </button>
+    </div>
+  </section>
+  
+  <!-- Products Section with Filters -->
+  <section class="container mx-auto px-4 my-10">
+    <div class="flex flex-col md:flex-row gap-6">
+      <!-- Filters Sidebar -->
+      <div class="md:w-1/4">
+        <div class="bg-white p-5 rounded-lg shadow mb-6">
+          <h3 class="font-bold text-lg mb-4 flex justify-between items-center">
+            Filters
+            <button id="resetFilters" class="text-sm text-green-700 hover:text-green-800">Reset</button>
+          </h3>
+          
+          <!-- Price Range Filter -->
+          <div class="mb-6">
+            <h4 class="font-semibold mb-2">Price Range</h4>
+            <div class="flex items-center justify-between mb-2">
+              <span>₦<span id="minPriceValue">0</span></span>
+              <span>₦<span id="maxPriceValue">50000</span></span>
+            </div>
+            <input type="range" id="minPrice" class="price-slider mb-2" min="0" max="50000" value="0">
+            <input type="range" id="maxPrice" class="price-slider" min="0" max="50000" value="50000">
+          </div>
+          
+          <!-- Sort Options -->
+          <div class="mb-6">
+            <h4 class="font-semibold mb-2">Sort By</h4>
+            <select id="sortOptions" class="w-full p-2 border border-gray-300 rounded">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="name">Name: A to Z</option>
+              <option value="newest">Newest First</option>
+            </select>
+          </div>
+          
+          <!-- Special Offers -->
+          <div>
+            <h4 class="font-semibold mb-2">Special Offers</h4>
+            <div class="space-y-2">
+              <label class="flex items-center">
+                <input type="checkbox" class="mr-2">
+                <span>On Sale</span>
+              </label>
+              <label class="flex items-center">
+                <input type="checkbox" class="mr-2">
+                <span>New Arrivals</span>
+              </label>
+              <label class="flex items-center">
+                <input type="checkbox" class="mr-2">
+                <span>Free Delivery</span>
+              </label>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Recently Viewed -->
+        <div class="bg-white p-5 rounded-lg shadow">
+          <h3 class="font-bold text-lg mb-4">Recently Viewed</h3>
+          <div id="recentlyViewed" class="space-y-4">
+            <div class="text-center text-gray-500 py-4">
+              <p>No recently viewed items</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Products Grid -->
+      <div class="md:w-3/4">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-2xl font-bold">Products</h2>
+          <div class="text-sm text-gray-600">
+            Showing <span id="productCount">0</span> of <span id="totalProducts">0</span> products
+          </div>
+        </div>
+        
+        <div id="productsGrid" class="grid grid-cols-2 lg:grid-cols-3 gap-6 products-grid">
+          <!-- Products will be loaded here -->
+        </div>
+        
+        <!-- Load More Button -->
+        <div class="text-center mt-8">
+          <button id="loadMoreBtn" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-lg transition">
+            Load More Products
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Special Offers Section -->
+  <section id="deals" class="my-10 bg-green-50 border-l-4 border-green-500 text-green-800 p-6 rounded-lg mx-4 md:mx-auto max-w-4xl shadow-md">
+    <h2 class="text-2xl md:text-3xl font-bold mb-4">🛍️ Ongoing Market Promos</h2>
+    <p class="mb-4">Enjoy these unbeatable offers — available every day of the week!</p>
+    <ul class="list-disc pl-5 space-y-3">
+      <li><strong>🥘 Meal Prep Bonus:</strong> Buy 2 derica of rice, get free seasoning or onions.</li>
+      <li><strong>🍬 Sweet Treat Bonus:</strong> Buy 2 snacks or drinks, get free Chin Chin.</li>
+      <li><strong>🥗 Fresh & Healthy Savings:</strong> 10% off all fruits and vegetables.</li>
+      <li><strong>🍖 Meat & Chicken Discount:</strong> Spend ₦5,000+, save ₦500 instantly.</li>
+      <li><strong>🚛 Free Delivery Perk:</strong> Free delivery within Ibeju-Lekki on orders ₦100,000+.</li>
+      <li><strong>🧽 Essentials Reward:</strong> Buy 5 household items, get free detergent.</li>
+      <li><strong>🍛 Family Combo Deal:</strong> Save ₦1,000 on Rice + Chicken + Cooking Oil pack.</li>
+    </ul>
+  </section>
+  
+  <!-- Current Deals -->
+  <section class="container mx-auto px-4 my-10">
+    <h2 class="text-2xl font-bold mb-6">Current Deals</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-6 rounded-lg shadow">
+        <div class="flex justify-between items-start mb-2">
+          <p class="font-bold text-lg">Weekend Market Promo!</p>
+          <span class="bg-yellow-500 text-white text-xs px-2 py-1 rounded">Limited Time</span>
+        </div>
+        <p class="mb-4">Buy 2 fruits and get 1 free. Limited offer!</p>
+        <div class="flex justify-between items-center">
+          <span class="text-sm">Ends in 2 days</span>
+          <button class="bg-yellow-500 hover:bg-yellow-600 text-white font-bold py-1 px-4 rounded transition text-sm">
+            Shop Now
+          </button>
+        </div>
+      </div>
+      <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-6 rounded-lg shadow">
+        <div class="flex justify-between items-start mb-2">
+          <p class="font-bold text-lg">Flash Sale: Rice & Garri</p>
+          <span class="bg-red-500 text-white text-xs px-2 py-1 rounded">Hot Deal</span>
+        </div>
+        <p class="mb-4">Buy a bag of rice and get 10% off on garri. Valid until Sunday. Free delivery on orders above ₦100,000.</p>
+        <div class="flex justify-between items-center">
+          <span class="text-sm">Ends in 5 days</span>
+          <button class="bg-red-500 hover:bg-red-600 text-white font-bold py-1 px-4 rounded transition text-sm">
+            Shop Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Newsletter Signup -->
+  <section id="newsletter" class="bg-green-700 text-white py-10 px-4">
+    <div class="container mx-auto text-center">
+      <h2 class="text-2xl font-bold mb-2">📬 Get Updates & Deals!</h2>
+      <p class="mb-6 text-green-100">Subscribe to our newsletter and be the first to know about new products, promotions, and free delivery offers.</p>
+      <form class="max-w-md mx-auto flex flex-col sm:flex-row items-center gap-4">
+        <input type="email" placeholder="Enter your email address" required class="w-full p-3 rounded text-gray-800 focus:outline-none" />
+        <button type="submit" class="bg-white text-green-700 font-bold px-6 py-3 rounded hover:bg-green-100 transition">
+          Subscribe
+        </button>
+      </form>
+      <p class="mt-4 text-sm text-green-200">By subscribing, you agree to our Privacy Policy and consent to receive updates.</p>
+    </div>
+  </section>
+  
+  <!-- Delivery Information -->
+  <section id="delivery" class="container mx-auto px-4 my-10">
+    <h2 class="text-2xl font-bold mb-4 text-green-700">🚚 Reliable & Convenient Delivery</h2>
+    <p class="mb-4 text-gray-800">
+      Order anytime and enjoy fast, reliable delivery across <strong>Ibeju-Lekki</strong> with our trusted partner, <strong>Parcel Runs</strong>. Whether it's early morning or evening, we've got you covered — every day of the week!
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <h3 class="font-semibold text-lg mb-3">Delivery Information</h3>
+        <ul class="list-disc pl-5 space-y-2 text-gray-700">
+          <li><strong>🕗 Delivery Hours:</strong> All orders placed before <strong>8PM</strong> are delivered promptly.</li>
+          <li><strong>📅 7 Days a Week:</strong> We deliver <strong>every day</strong> — including weekends!</li>
+          <li><strong>📍 Pickup Option:</strong> Prefer to collect? Visit us at <strong>60 Alatishe Road, Ibeju-Lekki, Lagos State</strong>.</li>
+          <li><strong>🎁 Free Delivery:</strong> Enjoy <span class="text-green-700 font-semibold">FREE delivery</span> on orders above <strong>₦100,000</strong>.</li>
+          <li><strong>🚛 Powered by Parcel Runs:</strong> All deliveries are handled professionally by our logistics partner.</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="font-semibold text-lg mb-3">Delivery Process</h3>
+        <div class="space-y-4">
+          <div class="flex items-start">
+            <div class="bg-green-100 text-green-800 rounded-full w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">1</div>
+            <div>
+              <p class="font-medium">Place Your Order</p>
+              <p class="text-sm text-gray-600">Browse our products and add items to your cart</p>
+            </div>
+          </div>
+          <div class="flex items-start">
+            <div class="bg-green-100 text-green-800 rounded-full w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">2</div>
+            <div>
+              <p class="font-medium">Confirm Your Details</p>
+              <p class="text-sm text-gray-600">Provide your delivery address and contact information</p>
+            </div>
+          </div>
+          <div class="flex items-start">
+            <div class="bg-green-100 text-green-800 rounded-full w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">3</div>
+            <div>
+              <p class="font-medium">Track Your Delivery</p>
+              <p class="text-sm text-gray-600">Receive real-time updates on your order status</p>
+            </div>
+          </div>
+          <div class="flex items-start">
+            <div class="bg-green-100 text-green-800 rounded-full w-8 h-8 flex items-center justify-center mr-3 flex-shrink-0">4</div>
+            <div>
+              <p class="font-medium">Enjoy Your Groceries</p>
+              <p class="text-sm text-gray-600">Fresh products delivered right to your doorstep</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="mt-4 text-sm text-gray-500">*Delivery timing may vary slightly based on weather and traffic conditions.</p>
+  </section>
+  
+  <!-- FAQ Section -->
+  <section class="container mx-auto px-4 my-10">
+    <h2 class="text-2xl font-bold mb-6 text-green-700">Frequently Asked Questions</h2>
+    <div class="bg-white rounded-lg shadow-md overflow-hidden">
+      <div class="border-b">
+        <button class="faq-toggle w-full text-left p-4 font-semibold flex justify-between items-center">
+          <span>What are your delivery hours?</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-content hidden p-4 pt-0 text-gray-600">
+          We deliver every day of the week, including weekends. All orders placed before 8PM are delivered on the same day.
+        </div>
+      </div>
+      <div class="border-b">
+        <button class="faq-toggle w-full text-left p-4 font-semibold flex justify-between items-center">
+          <span>Do you offer free delivery?</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-content hidden p-4 pt-0 text-gray-600">
+          Yes, we offer free delivery on orders above ₦100,000 within Ibeju-Lekki. For orders below this amount, a standard delivery fee applies.
+        </div>
+      </div>
+      <div class="border-b">
+        <button class="faq-toggle w-full text-left p-4 font-semibold flex justify-between items-center">
+          <span>How can I track my order?</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-content hidden p-4 pt-0 text-gray-600">
+          Once your order is confirmed, you'll receive a tracking link via SMS or email. You can also check your order status in your account dashboard.
+        </div>
+      </div>
+      <div class="border-b">
+        <button class="faq-toggle w-full text-left p-4 font-semibold flex justify-between items-center">
+          <span>What payment methods do you accept?</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-content hidden p-4 pt-0 text-gray-600">
+          We accept various payment methods including Paystack, bank transfers, and cash on delivery. All transactions are secure and encrypted.
+        </div>
+      </div>
+      <div>
+        <button class="faq-toggle w-full text-left p-4 font-semibold flex justify-between items-center">
+          <span>What is your return policy?</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        <div class="faq-content hidden p-4 pt-0 text-gray-600">
+          We offer a 30-day return policy for most products. If you're not satisfied with your purchase, please contact our customer service team for assistance.
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- About Us / Contact -->
+  <section id="contact" class="container mx-auto px-4 my-10 pb-10">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div>
+        <h2 class="text-2xl font-bold mb-4">About Us</h2>
+        <p class="mb-4 text-gray-700">
+          Pa Gerry's Mart is a family-owned grocery business located in Ibeju-Lekki, Lagos State. We pride ourselves on providing fresh, quality groceries to our community with trusted service.
+        </p>
+        <p class="mb-4 text-gray-700">
+          Founded with a mission to make fresh groceries accessible to everyone, we've grown from a small neighborhood store to a trusted online grocery delivery service. Our commitment to quality and customer satisfaction remains unchanged.
+        </p>
+        <div class="flex space-x-4 mt-6">
+          <a href="#" class="text-green-600 hover:text-green-800">
+            <i class="fab fa-facebook-f text-xl"></i>
+          </a>
+          <a href="#" class="text-green-600 hover:text-green-800">
+            <i class="fab fa-instagram text-xl"></i>
+          </a>
+          <a href="#" class="text-green-600 hover:text-green-800">
+            <i class="fab fa-twitter text-xl"></i>
+          </a>
+          <a href="#" class="text-green-600 hover:text-green-800">
+            <i class="fab fa-whatsapp text-xl"></i>
+          </a>
+        </div>
+      </div>
+      
+      <div>
+        <h2 class="text-2xl font-bold mb-4">Contact Us</h2>
+        <div class="mb-6">
+          <h3 class="font-semibold text-lg mb-2">Store Information</h3>
+          <div class="space-y-3">
+            <div class="flex items-start">
+              <i class="fas fa-map-marker-alt text-green-600 mt-1 mr-3"></i>
+              <div>
+                <p class="font-medium">Address</p>
+                <p class="text-gray-600">60 Alatishe Road, Ibeju-Lekki, Lagos State</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <i class="fas fa-phone text-green-600 mt-1 mr-3"></i>
+              <div>
+                <p class="font-medium">Phone</p>
+                <p class="text-gray-600">07037850121</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <i class="fas fa-envelope text-green-600 mt-1 mr-3"></i>
+              <div>
+                <p class="font-medium">Email</p>
+                <p class="text-gray-600">info@pagerrysmart.com</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <i class="fas fa-clock text-green-600 mt-1 mr-3"></i>
+              <div>
+                <p class="font-medium">Opening Hours</p>
+                <p class="text-gray-600">Monday - Sunday: 8AM - 8PM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="mb-6">
+          <h3 class="font-semibold text-lg mb-2">Send us a Message</h3>
+          <form class="space-y-3">
+            <input type="text" placeholder="Your Name" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none" />
+            <input type="email" placeholder="Your Email" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none" />
+            <textarea placeholder="Your Message" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none"></textarea>
+            <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg transition">
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Payment & Security Section -->
+  <section class="bg-gray-100 py-8 px-4 mt-12">
+    <div class="container mx-auto">
+      <div class="text-center mb-6">
+        <h2 class="text-xl font-bold mb-2 text-green-700">🔒 Secure Payments & Trusted Service</h2>
+        <p class="text-gray-700">We support secure payments through Paystack, bank transfers, and WhatsApp orders. Your satisfaction and safety are our priority.</p>
+      </div>
+      <div class="payment-icons">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f0/Paystack_Logo.png/200px-Paystack_Logo.png" alt="Paystack" class="payment-icon" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Visa_2021.svg/200px-Visa_2021.svg.png" alt="Visa" class="payment-icon" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/41/MasterCard_Logo.svg/200px-MasterCard_Logo.svg.png" alt="Mastercard" class="payment-icon" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/SecureCheckout.svg/200px-SecureCheckout.svg.png" alt="Secure" class="payment-icon" />
+      </div>
+    </div>
+  </section>
+  
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-10 px-4">
+    <div class="container mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-xl font-bold mb-4">Pa Gerry's Mart</h3>
+          <p class="text-gray-400 mb-4">Your trusted neighborhood grocery store delivering fresh quality products at affordable prices.</p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-gray-400 hover:text-white">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white">
+              <i class="fab fa-instagram"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white">
+              <i class="fab fa-twitter"></i>
+            </a>
+            <a href="#" class="text-gray-400 hover:text-white">
+              <i class="fab fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white">Home</a></li>
+            <li><a href="#products" class="text-gray-400 hover:text-white">Products</a></li>
+            <li><a href="#deals" class="text-gray-400 hover:text-white">Deals</a></li>
+            <li><a href="#delivery" class="text-gray-400 hover:text-white">Delivery</a></li>
+            <li><a href="#contact" class="text-gray-400 hover:text-white">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Customer Service</h3>
+          <ul class="space-y-2">
+            <li><a href="#" class="text-gray-400 hover:text-white">FAQs</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white">Shipping Policy</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white">Return Policy</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white">Privacy Policy</a></li>
+            <li><a href="#" class="text-gray-400 hover:text-white">Terms of Service</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-semibold mb-4">Newsletter</h3>
+          <p class="text-gray-400 mb-4">Subscribe to receive updates, access to exclusive deals, and more.</p>
+          <form class="flex">
+            <input type="email" placeholder="Your email address" class="px-4 py-2 w-full rounded-l-lg focus:outline-none text-gray-800" />
+            <button type="submit" class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded-r-lg">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+        <p>&copy; 2023 Pa Gerry's Mart. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/07037850121" target="_blank"
+     class="fixed bottom-6 right-6 bg-green-600 text-white p-4 rounded-full shadow-lg hover:bg-green-700 transition animate-bounce-slow z-50">
+    <i class="fab fa-whatsapp text-xl"></i>
+  </a>
+  
+  <!-- Back to Top Button -->
+  <button id="backToTop" class="fixed bottom-6 left-6 bg-green-600 text-white p-3 rounded-full shadow-lg hover:bg-green-700 transition z-40 hidden">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+  
+  <!-- Cart Sidebar -->
+  <aside id="cartSidebar" class="fixed top-0 right-0 w-80 h-full bg-white shadow-lg z-50 p-4 flex flex-col">
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-xl font-bold">Your Cart</h3>
+      <button id="closeCartBtn" aria-label="Close Cart" class="text-gray-600 hover:text-gray-800 text-2xl font-bold">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    
+    <div id="cartItems" class="flex-grow overflow-y-auto mb-4">
+      <!-- Cart items will appear here -->
+    </div>
+    
+    <div class="border-t pt-4">
+      <div class="flex justify-between mb-2">
+        <span>Subtotal:</span>
+        <span>₦<span id="cartSubtotal">0</span></span>
+      </div>
+      <div class="flex justify-between mb-2">
+        <span>Delivery:</span>
+        <span id="deliveryFee">₦0</span>
+      </div>
+      <div class="flex justify-between font-semibold mb-4">
+        <span>Total:</span>
+        <span>₦<span id="cartTotal">0</span></span>
+      </div>
+      <button id="checkoutBtn" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition disabled:bg-green-300" disabled>
+        Proceed to Checkout
+      </button>
+      <button id="continueShoppingBtn" class="w-full mt-2 bg-transparent border border-green-600 text-green-600 py-2 rounded-lg hover:bg-green-50 transition">
+        Continue Shopping
+      </button>
+    </div>
+  </aside>
+  
+  <!-- Wishlist Sidebar -->
+  <aside id="wishlistSidebar" class="fixed top-0 right-0 w-80 h-full bg-white shadow-lg z-40 p-4 flex flex-col">
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-xl font-bold">Your Wishlist</h3>
+      <button id="closeWishlistBtn" aria-label="Close Wishlist" class="text-gray-600 hover:text-gray-800 text-2xl font-bold">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    
+    <div id="wishlistItems" class="flex-grow overflow-y-auto mb-4">
+      <!-- Wishlist items will appear here -->
+    </div>
+    
+    <div class="border-t pt-4">
+      <button id="addAllToCartBtn" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition disabled:bg-green-300" disabled>
+        Add All to Cart
+      </button>
+    </div>
+  </aside>
+  
+  <!-- User Account Modal -->
+  <div id="userAccountModal" class="modal">
+    <div class="modal-content">
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold">My Account</h2>
+        <button id="closeAccountModalBtn" class="text-gray-600 hover:text-gray-800 text-2xl">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <div class="border-b">
+        <div class="flex">
+          <button class="tab-button py-2 px-4 font-medium active" data-tab="login">Login</button>
+          <button class="tab-button py-2 px-4 font-medium" data-tab="register">Register</button>
+        </div>
+      </div>
+      
+      <div id="loginTab" class="tab-content active pt-6">
+        <form class="space-y-4">
+          <div>
+            <label class="block text-gray-700 mb-1">Email</label>
+            <input type="email" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none" required>
+          </div>
+          <div>
+            <label class="block text-gray-700 mb-1">Password</label>
+            <input type="password" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none" required>
+          </div>
+          <div class="flex items-center justify-between">
+            <label class="flex items-center">
+              <input type="checkbox" class="mr-2">
+              <span class="text-sm">Remember me</span>
+            </label>
+            <a href="#" class="text-sm text-green-600 hover:text-green-800">Forgot password?</a>
+          </div>
+          <button type="submit" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition">
+            Login
+          </button>
+        </form>
+        
+        <div class="mt-6 text-center">
+          <p class="text-gray-600">Or login with</p>
+          <div class="flex justify-center space-x-4 mt-3">
+            <button class="bg-blue-600 text-white p-2 rounded-full">
+              <i class="fab fa-facebook-f"></i>
+            </button>
+            <button class="bg-red-600 text-white p-2 rounded-full">
+              <i class="fab fa-google"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      
+      <div id="registerTab" class="tab-content pt-6">
+        <form class="space-y-4">
+          <div>
+            <label class="block text-gray-700 mb-1">Full Name</label>
+            <input type="text" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none" required>
+          </div>
+          <div>
+            <label class="block text-gray-700 mb-1">Email</label>
+            <input type="email" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none" required>
+          </div>
+          <div>
+            <label class="block text-gray-700 mb-1">Phone Number</label>
+            <input type="tel" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none" required>
+          </div>
+          <div>
+            <label class="block text-gray-700 mb-1">Password</label>
+            <input type="password" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none" required>
+          </div>
+          <div>
+            <label class="block text-gray-700 mb-1">Confirm Password</label>
+            <input type="password" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none" required>
+          </div>
+          <div>
+            <label class="flex items-center">
+              <input type="checkbox" class="mr-2" required>
+              <span class="text-sm">I agree to the Terms and Conditions</span>
+            </label>
+          </div>
+          <button type="submit" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition">
+            Register
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Quick View Modal -->
+  <div id="quickViewModal" class="modal">
+    <div class="modal-content">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-2xl font-bold">Product Details</h2>
+        <button id="closeQuickViewBtn" class="text-gray-600 hover:text-gray-800 text-2xl">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      
+      <div id="quickViewContent" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Product details will be loaded here -->
+      </div>
+    </div>
+  </div>
+  
+  <script>
+    // Product data with updated images and prices
+    const products = [
+      {
+        id: 9,
+        category: "Breakfast & Beverages",
+        name: "Tea Bags",
+        price: 1500,
+        unit: "per box",
+        img: "https://oxyclinepharmacy.com.ng/wp-content/uploads/2022/05/LIPTON-TEA.jpg"
+      },
+      {
+        category: "Breakfast & Beverages",
+        name: "Happy Heart Oat",
+        price: 2500,
+        unit: "per pack",
+        img: "https://www.foodlocker.com.ng/public/product/1721203598imageedit_6_3030497677.png"
+      },
+      {
+        category: "Breakfast & Beverages",
+        name: "Complan Milk",
+        price: 10000,
+        unit: "per pack",
+        img: "https://www.supermart.ng/cdn/shop/files/spdpmp1665_20_2.jpg?v=1689901540"
+      },
+      {
+        category: "Breakfast & Beverages",
+        name: "Checkers Custard Banana Flavour",
+        price: 6000,
+        unit: "per tub",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIXJmfqX-C4AwihcDgRzX1FblmOZNDqHQRzA&s"
+      },
+      {
+        category: "Breakfast & Beverages",
+        name: "Kellogg's Big",
+        price: 6500,
+        unit: "per pack",
+        img: "https://24hoursmarket.com/wp-content/uploads/2022/10/1665581216895.jpg"
+      },
+      {
+        category: "Breakfast & Beverages",
+        name: "Nasco Cornflakes",
+        price: 4000,
+        unit: "per pack",
+        img: "https://www.nasco.net/media/page/nasco-corn-flakes-350g.jpg"
+      },
+      {
+        category: "Breakfast & Beverages",
+        name: "Kellogg's Cornflakes",
+        price: 3500,
+        unit: "per pack",
+        img: "https://m.media-amazon.com/images/I/81LNVBwSQmL._SL1500_.jpg"
+      },
+      {
+        category: "Breakfast & Beverages",
+        name: "Peak Baby Milk",
+        price: 10500,
+        unit: "per tin",
+        img: "https://www.supermart.ng/cdn/shop/files/megapla871.jpg?v=1708425753"
+      },
+      {
+        category: "Breakfast & Beverages",
+        name: "Lactogen 2",
+        price: 7500,
+        unit: "per tin",
+        img: "https://waziri.ng/wp-content/uploads/2023/12/180029_1657715806-1-e1713268861241.jpg"
+      },
+      {
+        category: "Breakfast & Beverages",
+        name: "Cerelac",
+        price: 6500,
+        unit: "per pack",
+        img: "https://www.cerelac.co.uk/sites/default/files/2022-09/7616100234790_c1n1_clean_enuk_1_0.png"
+      },
+      {
+        category: "Breakfast & Beverages",
+        name: "Lactogen 1",
+        price: 7000,
+        unit: "per tin",
+        img: "https://minimegh.com/cdn/shop/files/Screenshot-20240208_124553_Google_630x870.jpg?v=1707396383"
+      },
+      {
+        category: "Breakfast & Beverages",
+        name: "NAN 1",
+        price: 11000,
+        unit: "per tin",
+        img: "https://24hoursmarket.com/wp-content/uploads/2022/09/1662304812203-1200x1200.jpg"
+      },
+      {
+        category: "Breakfast & Beverages",
+        name: "SMA Gold",
+        price: 14000,
+        unit: "per tin",
+        img: "https://24hoursmarket.com/wp-content/uploads/2023/10/1698701145536-1200x1200.jpg"
+      },
+      {
+        category: "Breakfast & Beverages",
+        name: "My Boy",
+        price: 9000,
+        unit: "per pack",
+        img: "https://www-konga-com-res.cloudinary.com/f_auto,fl_lossy,dpr_3.0,q_auto/media/catalog/product/U/X/221035_1699381603.jpg"
+      },
+      {
+        category: "Breakfast & Beverages",
+        name: "Nutribom",
+        price: 2200,
+        unit: "per pack",
+        img: "https://www.supermart.ng/cdn/shop/files/spwiow579.jpg?v=1688682421"
+      },
+      {
+        category: "Breakfast & Beverages",
+        name: "Cerelac (Small)",
+        price: 3000,
+        unit: "per pack",
+        img: "https://m.media-amazon.com/images/I/81htuTf4KLL._UF1000,1000_QL80_.jpg"
+      },
+      {
+        category: "Breakfast & Beverages",
+        name: "Glucose D",
+        price: 1600,
+        unit: "per pack",
+        img: "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/20/3319763/1.jpg?3907"
+      },
+      {
+        id: 13,
+        category: "Fruits & Vegetables",
+        name: "Red Apple",
+        price: 500,
+        unit: "per one",
+        img: "https://static.toiimg.com/thumb/113333224/113333224.jpg?height=746&width=420&resizemode=76&imgsize=66956"
+      },
+      {
+        id: 14,
+        category: "Fruits & Vegetables",
+        name: "Green Apple",
+        price: 500,
+        unit: "per one",
+        img: "https://images.unsplash.com/photo-1678942946279-c83e37f32304?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+      },
+      {
+        id: 15,
+        category: "Fruits & Vegetables",
+        name: "Watermelon Full Bunch",
+        price: 2500,
+        unit: "per one",
+        img: "https://weresmartworld.com/sites/default/files/styles/full_screen/public/2021-04/watermeloen_2.jpg?itok=CCYHLr5M"
+      },
+      {
+        id: 17,
+        category: "Fruits & Vegetables",
+        name: "Oranges",
+        price: 500,
+        unit: "for 4 pieces",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6Rug-T2MS70wbDp0TXKxFkpZ5PesFdZWlfA&s"
+      },
+      {
+        id: 18,
+        category: "Fruits & Vegetables",
+        name: "Garden Egg",
+        price: 1000,
+        unit: "per plate",
+        img: "https://www.iyalojadirect.com/wp-content/uploads/2021/10/Garden-Egg-Green-1.jpg"
+      },
+      {
+        id: 19,
+        category: "Fruits & Vegetables",
+        name: "Pawpaw",
+        price: 1000,
+        unit: "per one",
+        img: "https://kecosce.co.ke/wp-content/uploads/2021/04/pawpaw2.jpg"
+      },
+      {
+        id: 20,
+        category: "Fruits & Vegetables",
+        name: "Soursop",
+        price: 2000,
+        unit: "per one",
+        img: "https://sites.peru.info/DesktopModules/BB_LA_Superfood_Home/Images/Guanabana/frutas-guanabana-detalle.jpg"
+      },
+      {
+        id: 21,
+        category: "Fruits & Vegetables",
+        name: "Guava",
+        price: 500,
+        unit: "for 5 pieces",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQNsRoqxYChSIRFWTU8qFH-TPDIxQZ3LNtOw&s"
+      },
+      {
+        id: 22,
+        category: "Fruits & Vegetables",
+        name: "Coconut",
+        price: 1000,
+        unit: "per one",
+        img: "https://www.pricepally.com/_next/image?url=https%3A%2F%2Fpp-new-node-medusa-prod-bucket.s3.us-east-1.amazonaws.com%2FCoconut%20General%20Picture(1)-1724923150927.jpg&w=3840&q=75"
+      },
+      {
+        id: 23,
+        category: "Fruits & Vegetables",
+        name: "Tangerine",
+        price: 500,
+        unit: "per 5 pieces",
+        img: "https://www.starcrest.ng/sysvault/docsfiles1/cdbe8268b2-50a0-4ce4-a242-b4f6945729d3.jpg"
+      },
+      {
+        id: 24,
+        category: "Fruits & Vegetables",
+        name: "Avocado Pear",
+        price: 1000,
+        unit: "per one",
+        img: "https://images.squarespace-cdn.com/content/v1/552ed2d1e4b0745abca6723d/489af3fd-9130-4548-a2f1-40c9546903e8/pear.JPG"
+      },
+      {
+        id: 25,
+        category: "Fruits & Vegetables",
+        name: "Black Pear",
+        price: 1000,
+        unit: "per 5 pieces",
+        img: "https://www.pricepally.com/_next/image?url=https%3A%2F%2Fpp-new-node-medusa-prod-bucket.s3.us-east-1.amazonaws.com%2FUbe%20-%20African%20pear-1723801827638-1737304414636.jpg&w=3840&q=75"
+      },
+      {
+        id: 26,
+        category: "Fruits & Vegetables",
+        name: "Lime",
+        price: 500,
+        unit: "per 5 pieces",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Limes.jpg/1200px-Limes.jpg"
+      },
+      {
+        id: 27,
+        category: "Fruits & Vegetables",
+        name: "Date",
+        price: 500,
+        unit: "per 5 pieces",
+        img: "https://www.aimspress.com/aimspress-data/aimsagri/2020/4/PIC/agrfood-05-04-734-g001.jpg"
+      },
+      {
+        id: 28,
+        category: "Fruits & Vegetables",
+        name: "Kola Nut",
+        price: 1000,
+        unit: "per 5 pieces",
+        img: "https://agronigeria.ng/wp-content/uploads/2024/06/Kolanut.jpg"
+      },
+      {
+        id: 38,
+        category: "Fruits & Vegetables",
+        name: "Carrot",
+        price: 1000,
+        unit: "per 5 pieces",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWtA0gTMatWq6xXPsltqSzG5J4RVMxIKEzFA&s"
+      },
+      {
+        id: 39,
+        category: "Fruits & Vegetables",
+        name: "Ugu Leaf",
+        price: 500,
+        unit: "per bunch",
+        img: "https://www.buildrestfoods.com/wp-content/uploads/2020/08/ugu-leaf-1.jpg"
+      },
+      {
+        id: 40,
+        category: "Fruits & Vegetables",
+        name: "Bitter Leaf",
+        price: 200,
+        unit: "per bunch",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3JyOoIdbMiYomS4xzqasZU87RoOZNJPTq3g&s"
+      },
+      {
+        id: 41,
+        category: "Fruits & Vegetables",
+        name: "Water Leaf",
+        price: 500,
+        unit: "per bunch",
+        img: "https://www.naijamarket.co.za/wp-content/uploads/2023/05/Waterleaf-BG.jpg.png"
+      },
+      {
+        id: 42,
+        category: "Fruits & Vegetables",
+        name: "Scent Leaf",
+        price: 200,
+        unit: "per bunch",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8k4MveZo-wH87MdHFx11aSHyw-jBKyOB1PA&s"
+      },
+      {
+        id: 43,
+        category: "Fruits & Vegetables",
+        name: "Okro",
+        price: 500,
+        unit: "per plate",
+        img: "https://expressroyalservice.com/wp-content/uploads/2023/07/17558-removebg-preview.png"
+      },
+      {
+        id: 44,
+        category: "Fruits & Vegetables",
+        name: "Green Beans",
+        price: 500,
+        unit: "per plate",
+        img: "https://thefamilydinnerproject.org/wp-content/uploads/2013/09/Green-bean-lime.jpg"
+      },
+      {
+        id: 45,
+        category: "Fruits & Vegetables",
+        name: "Irish Potatoes",
+        price: 2000,
+        unit: "per 3 pieces",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRsamNsgW4_3JBo2PONzR-mgnRk7HyvVUABPg&s"
+      },
+      {
+        id: 46,
+        category: "Fruits & Vegetables",
+        name: "Green Peas",
+        price: 500,
+        unit: "per plate",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSha8oR2ytUGHor3BWLPUwPdGzSJooXhQtwEQ&s"
+      },
+      {
+        id: 47,
+        category: "Fruits & Vegetables",
+        name: "Green Pepper",
+        price: 1000,
+        unit: "per one",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTSKi5v_b0_Dv6pTdEbK2-OrDqXT10BaFFMg&s"
+      },
+      {
+        id: 48,
+        category: "Fruits & Vegetables",
+        name: "Red Pepper",
+        price: 1000,
+        unit: "per one",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSIpem_5p-_KkrY47QoMiBzH2YX46J8J7xfA&s"
+      },
+      {
+        id: 49,
+        category: "Fruits & Vegetables",
+        name: "Chili Pepper",
+        price: 1000,
+        unit: "per plate",
+        img: "https://hips.hearstapps.com/hmg-prod/images/red-hot-chili-peppers-stack-of-vegetables-royalty-free-image-1659639533.jpg"
+      },
+      {
+        id: 50,
+        category: "Fruits & Vegetables",
+        name: "Fresh Pepper",
+        price: 1000,
+        unit: "per plate",
+        img: "https://pastures.com.ng/wp-content/uploads/2022/08/pepper-bunch.jpg"
+      },
+      {
+        category: "Snacks & Drinks",
+        name: "Pringles Big",
+        price: 3600,
+        unit: "per pack",
+        img: "https://images-cdn.ubuy.co.in/6824488f5ecb2936d1050ed8-pringles-sour-cream-and-onion-potato.jpg"
+      },
+      {
+        category: "Snacks & Drinks",
+        name: "Pringles Small",
+        price: 1600,
+        unit: "per pack",
+        img: "https://chocodude.com/wp-content/uploads/2023/08/pringles-sour-cream-onion-40g.jpeg"
+      },
+      {
+        category: "Snacks & Drinks",
+        name: "Digestive Avena",
+        price: 2000,
+        unit: "per pack",
+        img: "https://www.provecaex.com/inicio/13659-large_default/galletasgullondigestiveavenachocop425gr.jpg"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Shortbread McVities Big",
+        price: 3800,
+        unit: "per pack",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRIOOuDJuTqE_PeQtjL2aJ0y49X9inl5ZB7QQ&s"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Shortbread McVities Medium",
+        price: 2700,
+        unit: "per pack",
+        img: "https://m.media-amazon.com/images/I/81DirwW46zS._SL1500_.jpg"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Shortbread McVities Small",
+        price: 1500,
+        unit: "per pack",
+        img: "https://m.media-amazon.com/images/I/81Z2bAL5jgS._SL1500_.jpg"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Shortbread Treff",
+        price: 1600,
+        unit: "per pack",
+        img: "https://www.supermart.ng/cdn/shop/files/sprnw878.jpg?v=1688696267"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Tiffany Delights Chocolate Chips",
+        price: 1600,
+        unit: "per pack",
+        img: "https://d226b0iufwcjmj.cloudfront.net/product-images/1434/10594158/1939652/large.jpg"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Serena Milk Short Cake",
+        price: 1800,
+        unit: "per pack",
+        img: "https://shoponclick.ng/storage/2020/08/Serena-Milk-Short-Cake-Cream-Biscuits-225g.png"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "501",
+        price: 15500,
+        unit: "per bottle",
+        img: "https://myliquorhub.com/wp-content/uploads/2019/11/501.jpg"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Jameson",
+        price: 22000,
+        unit: "per bottle",
+        img: "https://sierraspringsliquor.ca/wp-content/uploads/2023/08/8203632-IMG_7001.jpg"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Campari (Small)",
+        price: 18000,
+        unit: "per bottle",
+        img: "https://sierraspringsliquor.ca/wp-content/uploads/2023/08/5259900-IMG_7187.jpg"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Campari (Big)",
+        price: 22000,
+        unit: "per bottle",
+        img: "https://www.aeliadutyfree.ch/media/catalog/product/8/0/8000040011372_9ae6.jpg?quality=80&bg-color=255,255,255&fit=bounds&height=265&width=265&canvas=265:265"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Big Best Whiskey",
+        price: 5000,
+        unit: "per bottle",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS67zm-bmjetduaOQXK-GaYncnuVlHBIIuDKg&s"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "8PM",
+        price: 8500,
+        unit: "per bottle",
+        img: "https://www.supermart.ng/cdn/shop/products/8pm-Grain-Blended-Whisky-Special-Celebration-Edition-With-Glass-1-L-Supermart-ng-7843.jpg?v=1690449094"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "William Lawson",
+        price: 15000,
+        unit: "per bottle",
+        img: "https://www.wyncity.ng/web/image/product.template/4223/image_1920?unique=39243b8"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Chamdor",
+        price: 6000,
+        unit: "per bottle",
+        img: "https://www.supermart.ng/cdn/shop/files/spwiow192_chamdor_non_alcoholic_sparkling_red_grape_juice_75_cl.jpg?v=1689076542"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Eva",
+        price: 4500,
+        unit: "per bottle",
+        img: "https://www.ekulogroup.com/wp-content/uploads/2018/09/ekulo-6012.jpg"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Valeta",
+        price: 4500,
+        unit: "per bottle",
+        img: "https://shoprite.ng/wp-content/uploads/2023/01/p47.jpg"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Espolon Tequila",
+        price: 100000,
+        unit: "per bottle",
+        img: "https://www.masterofmalt.com/tequila/destilladora-san-nicolas/el-espolon-blanco-tequila.jpg?alt=1&w=508&h=1024&b=0xFFFFFF&q=100"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Absolut Vodka",
+        price: 20000,
+        unit: "per bottle",
+        img: "https://cdn11.bigcommerce.com/s-kkxmb/images/stencil/1280x1280/products/3025/5852/0003083_absolut_vodka_700ml__98307.1425428190.jpg?c=2"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Hennessy",
+        price: 85000,
+        unit: "per bottle",
+        img: "https://cellarcentral.ng/wp-content/uploads/2015/10/Hennessy-VerySpecial-70.png"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Hennessy VSOP",
+        price: 112000,
+        unit: "per bottle",
+        img: "https://cellarcentral.ng/wp-content/uploads/2015/10/Hennessy-VSO-copy.webp"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Tito's Vodka",
+        price: 61000,
+        unit: "per bottle",
+        img: "https://aem.lcbo.com/content/dam/onexp/ng/home-image/brands/5alive/5-Alive-Berry-Blast-desktop.jpg"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Casamigo Blanco",
+        price: 130000,
+        unit: "per bottle",
+        img: "https://cellar.com/cdn/shop/files/CASAMIGOSTEQUILASILVER.png?v=1708534374"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Bombay",
+        price: 20000,
+        unit: "per bottle",
+        img: "https://m.media-amazon.com/images/I/61iabyV92TL._AC_SL1357_.jpg"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Glenfiddich 12",
+        price: 60000,
+        unit: "per bottle",
+        img: "https://cellarcentral.ng/wp-content/uploads/2017/02/glenfiddich-12-years-copy.webp"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Remy Martin",
+        price: 120000,
+        unit: "per bottle",
+        img: "https://www.drinksonline.store/wp-content/uploads/2020/11/32-scaled.jpg"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Staff Creek",
+        price: 5500,
+        unit: "per bottle",
+        img: "https://eth10k.io/images/detailed/7/Staff_Creek_N12000_for_6.png"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Cape Velvet",
+        price: 10500,
+        unit: "per bottle",
+        img: "https://www.woolworths.co.za/images/elasticera/products/hero/2024-08-05/6001398105043_hero.jpg"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Baileys Delight",
+        price: 10500,
+        unit: "per bottle",
+        img: "https://www-konga-com-res.cloudinary.com/f_auto,fl_lossy,dpr_3.0,q_auto/media/catalog/product/N/S/164305_1595267878.jpg"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Negrita",
+        price: 12000,
+        unit: "per bottle",
+        img: "https://www.saq.com/media/catalog/product/1/2/12103672-1_1711642984.png?optimize=high&fit=bounds&height=&width=&format=jpeg"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Star Chaser",
+        price: 6500,
+        unit: "per bottle",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRy9MvFHszw-FjbA4UtTlXnvCZV7tu0aM_IRA&s"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "D' Angelus",
+        price: 6000,
+        unit: "per bottle",
+        img: "https://www.buydrinks.shop/media/uploads/2024/03/De-Angelus-Sparkling.png"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Michelangelo",
+        price: 11000,
+        unit: "per bottle",
+        img: "https://i.imgur.com/lqDFHUi.jpeg"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Best Whiskey (Small)",
+        price: 1300,
+        unit: "per bottle",
+        img: "https://foodvillagestore.com/admin5352/assets/img/products/4e80c8e4ab.jpg"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Best Cream",
+        price: 1800,
+        unit: "per bottle",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMiUGUSKnY1YDs7RseHzZKxhyBCgqUVSZADA&s"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Royal Circle",
+        price: 2000,
+        unit: "per bottle",
+        img: "https://addide.com/cdn/shop/products/royal-circle_4b1ec6c5-1775-487a-91de-1f281c2d209b.jpg?v=1596015735"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Gordon (Small)",
+        price: 2700,
+        unit: "per bottle",
+        img: "https://i.imgur.com/aTg3rNI.jpeg"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Magic Moment (Small)",
+        price: 2000,
+        unit: "per bottle",
+        img: "https://addide.com/cdn/shop/products/magicmomentchoco75cl.png?v=1613486486"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Action Bitters (Small)",
+        price: 2000,
+        unit: "per bottle",
+        img: "https://favyafricanmarket.com/cdn/shop/files/7B9F559E-DAFD-4D99-A021-0EE7F5FB1AC8.png?v=1739656583"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Action Bitters (Big)",
+        price: 4000,
+        unit: "per bottle",
+        img: "https://products.contact/435-large_default/action-bitters-alcoholic-drink-325ml.jpg"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Action Bitter (Small)",
+        price: 800,
+        unit: "per bottle",
+        img: "https://egoleshopping.com/images/thumbnails/465/465/detailed/18/download_-_2022-11-15T161216.703.jpg"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Action Bitters (Smallest)",
+        price: 400,
+        unit: "per bottle",
+        img: "https://www.ebeosi.com.ng/public/uploads/all/TLmm6B4ucl7aJQ7fzsfKqfGfh7o1Rm0e8v9bvP2.jpg"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Origin Bitters",
+        price: 1000,
+        unit: "per bottle",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS4YIOmuE9GMLRwdI8-3hcRnQtWsxeqfUQ5xDQknYuGlc7Qa__AjKuHqMvuBLWm6lkpcYU&usqp=CAU"
+      },
+      {
+        category: "Wines & Spirits",
+        name: "Lacoco",
+        price: 600,
+        unit: "per bottle",
+        img: "https://i.imgur.com/sTsZO3f.jpeg"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Vita Milk",
+        price: 2000,
+        unit: "per bottle",
+        img: "https://shoprite.ng/wp-content/uploads/2023/04/UHT-SOYA-MILK-VITAMILK-300ML-BOTTLE629.99_799.99.jpg"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Ribena",
+        price: 1000,
+        unit: "per can",
+        img: "https://addide.com/cdn/shop/products/Ribena-Sparkling-Blackcurrant-Can-33cl_1_85123104-db71-4206-88b4-ae40b147dc91.jpg?v=1632144066"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Lucozade Boost",
+        price: 1000,
+        unit: "per can",
+        img: "https://addide.com/cdn/shop/products/Lucozade-Boost-Can-33cl-scaled_800x.jpg?v=1593003888"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Smirnoff Ice",
+        price: 1200,
+        unit: "per can",
+        img: "https://mdgroceries.com/wp-content/uploads/2024/03/Smirnoff-Ice-Can.jpg"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Power Horse",
+        price: 1800,
+        unit: "per bottle",
+        img: "https://shoprite.ng/wp-content/uploads/2023/06/Energy-Drink-Power-Horse-250Ml-Bottle-619.99.jpg"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Goldberg Black",
+        price: 800,
+        unit: "per bottle",
+        img: "https://www.supermart.ng/cdn/shop/files/spasho1567_b6e7bc54-8892-4d33-ab35-1983bc429115_grande.jpg?v=1738325390"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Desperado",
+        price: 1000,
+        unit: "per bottle",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS0Z5vE4-WJS9AASchsOtcu63Ke_ZSGkaP9hg&s"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Hammer Drink",
+        price: 1000,
+        unit: "per can",
+        img: "https://www.supermart.ng/cdn/shop/files/spxvl1264_1e6c5029-5ff4-4215-8eac-30fa84ca902c.jpg?v=1738309386"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Legend",
+        price: 900,
+        unit: "per can",
+        img: "https://addide.com/cdn/shop/products/Legend_Stout_Can_440ml.png?v=1628245586"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Gulder",
+        price: 900,
+        unit: "per can",
+        img: "https://res.cloudinary.com/dw0getd2m/image/upload/v1/media/product_media/Gulder_Can_-_44cl_can_24_lr1axd_dzjatp"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Viju Apple Fruit Drink",
+        price: 700,
+        unit: "per bottle",
+        img: "https://www.supermart.ng/cdn/shop/files/spmrt329_c25843b8-0788-4be4-b632-d39cfb4bba41.jpg?v=1712000074"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Viju Chocolate",
+        price: 1200,
+        unit: "per bottle",
+        img: "https://pavi.ng/storage/app/public/product/2024-07-16-6696769dafc7f.png"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Viju Coffee",
+        price: 1000,
+        unit: "per bottle",
+        img: "https://i.imgur.com/2g9L6Z4.jpeg"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Dudu Yoghurt",
+        price: 700,
+        unit: "per bottle",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCBrbgRwLYdVRMeJQOZblBerBJetb8hh0CsQ&s"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Dudu Drink",
+        price: 600,
+        unit: "per bottle",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7Gs30oBdO6GbrsPB3mEjz19JuxQJQW-Bnt9vu1SNimewwiSfDx6tdhGyeMUWcmmQWk0o&usqp=CAU"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Cedaa Yoghurt",
+        price: 1500,
+        unit: "per bottle",
+        img: "https://www.supermart.ng/cdn/shop/files/1497016590403_spar7691_cedaa_yoghurt_75_cl.jpg?v=1689067097"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Assam Milk Tea",
+        price: 1000,
+        unit: "per bottle",
+        img: "https://i.imgur.com/o7C3eBO.jpeg"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "Lucozade",
+        price: 3000,
+        unit: "per pack",
+        img: "https://24hoursmarket.com/wp-content/uploads/2023/10/1696450504541-1200x675.jpg"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "5Alive Berry Blast",
+        price: 1500,
+        unit: "per pack",
+        img: "https://www.coca-cola.com/content/dam/onexp/ng/home-image/brands/5alive/5-Alive-Berry-Blast-desktop.jpg"
+      },
+      {
+        category: "Snacks and Drinks",
+        name: "5Alive Orange",
+        price: 1500,
+        unit: "per pack",
+        img: "https://shoprite.ng/wp-content/uploads/2023/01/p43.jpg"
+      },
+      {
+        id: 100,
+        category: "Nigerian Vegetables",
+        name: "Fresh Ewedu Leaf",
+        price: 500,
+        unit: "per bunch",
+        img: "https://afrimartuk.com/wp-content/uploads/2023/06/Fresh-Ewedu.jpg.jpg"
+      },
+      {
+        id: 101,
+        category: "Nigerian Vegetables",
+        name: "Curry Leaf",
+        price: 200,
+        unit: "per bunch",
+        img: "https://www.zing-asia.co.uk/26348-home_default/thai-star-holy-basil-100g-fresh-holy-basil.jpg"
+      },
+      {
+        id: 102,
+        category: "Nigeria Vegetables",
+        name: "Uziza Leaf",
+        price: 500,
+        unit: "",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDXZ8hBk8J9x1fIkpwUa8Hsjm6_t3SrVeJXg&s"
+      },
+      {
+        id: 103,
+        category: "Nigeria Vegetables",
+        name: "Afang Leaf (Okazi Leaf)",
+        price: 1000,
+        unit: "per plate",
+        img: "https://africanmarketdubai.com/wp-content/uploads/2020/11/3db132ce-4f2f-4cf2-bf4c-ff0257535f65.jpg"
+      },
+      {
+        id: 104,
+        category: "Nigeria Vegetables",
+        name: "Garden Egg Leaf",
+        price: 500,
+        unit: "",
+        img: "https://www.asetenapa.co.uk/cdn/shop/products/download_1_adcd119c-42e9-41a1-a247-949f32d7c05b.jpg?v=1641807803"
+      },
+      {
+        id: 105,
+        category: "Nigeria Vegetables",
+        name: "Onions",
+        price: 100,
+        unit: "per one",
+        img: "https://www.tastingtable.com/img/gallery/why-are-red-onions-purple/l-intro-1644158494.jpg"
+      },
+      {
+        id: 106,
+        category: "Foodstuffs & Grains",
+        name: "Painter of Rice (Foreign)",
+        price: 12000,
+        unit: "per painter",
+        img: "https://naijahfresh.com/wp-content/uploads/2021/10/ricepainter.jpeg"
+      },
+      {
+        id: 107,
+        category: "Foodstuffs & Grains",
+        name: "Painter of Rice (Local)",
+        price: 8000,
+        unit: "per painter",
+        img: "https://naijahfresh.com/wp-content/uploads/2021/10/ricepainter.jpeg"
+      },
+      {
+        id: 108,
+        category: "Foodstuffs & Grains",
+        name: "Small Rice",
+        price: 1500,
+        unit: "per paint",
+        img: "https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_720,w_1280/547727"
+      },
+      {
+        id: 109,
+        category: "Foodstuffs & Grains",
+        name: "Honey Beans",
+        price: 4000,
+        unit: "per paint",
+        img: "https://myafricanshop.co.uk/wp-content/uploads/2024/08/61Pfe5j8DYL.jpg"
+      },
+      {
+        id: 110,
+        category: "Foodstuffs & Grains",
+        name: "Honey Beans (Large)",
+        price: 12000,
+        unit: "per paint",
+        img: "https://myafricanshop.co.uk/wp-content/uploads/2024/08/61Pfe5j8DYL.jpg"
+      },
+      {
+        id: 111,
+        category: "Foodstuffs & Grains",
+        name: "White Beans",
+        price: 9000,
+        unit: "per paint",
+        img: "https://nigprices.com/wp-content/uploads/2025/01/price-of-beans-in-nigeria-today.jpg"
+      },
+      {
+        id: 112,
+        category: "Foodstuffs & Grains",
+        name: "Moi Moi Beans",
+        price: 8000,
+        unit: "per paint",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIP7QUCnVxDlq8W_D_kYHGnhQ9OXYmD7rAow&s"
+      },
+      {
+        id: 113,
+        category: "Foodstuffs & Grains",
+        name: "Sweet Corn (Big Tin)",
+        price: 2000,
+        unit: "per tin",
+        img: "https://housefood.africa/wp-content/uploads/2021/01/sweet-corn-340g.jpg"
+      },
+      {
+        id: 114,
+        category: "Foodstuffs & Grains",
+        name: "Sweet Corn (Small Tin)",
+        price: 1200,
+        unit: "per tin",
+        img: "https://housefood.africa/wp-content/uploads/2021/01/sweet-corn-340g.jpg"
+      },
+      {
+        id: 115,
+        category: "Foodstuffs & Grains",
+        name: "Green Peas",
+        price: 1500,
+        unit: "per paint",
+        img: "https://www.supermart.ng/cdn/shop/files/spcgot1305_farrows-giant-processed-peas.jpg?v=1688729991"
+      },
+      {
+        id: 116,
+        category: "Foodstuffs & Grains",
+        name: "Ayoola Yam Flour",
+        price: 8000,
+        unit: "per bag",
+        img: "https://www.supermart.ng/cdn/shop/files/aspar094.jpg?v=1689904093"
+      },
+      {
+        id: 117,
+        category: "Foodstuffs & Grains",
+        name: "Yam Flour",
+        price: 5000,
+        unit: "per bag",
+        img: "https://smileyfoodandstores.ca/wp-content/uploads/2022/02/ELUBO.jpg"
+      },
+      {
+        id: 118,
+        category: "Foodstuffs & Grains",
+        name: "Ayoola Plantain Flour",
+        price: 8000,
+        unit: "per bag",
+        img: "https://pp-new-node-medusa-prod-bucket.s3.us-east-1.amazonaws.com/Ayoola%20Plantain%20Flour%20(0.9kg)-1718363948611.jpg"
+      },
+      {
+        id: 119,
+        category: "Foodstuffs & Grains",
+        name: "Semovita",
+        price: 3000,
+        unit: "per bag",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbAigwyAWrYJAyTh_-W14PVfPDCA8lLKhxVw&s"
+      },
+      {
+        id: 120,
+        category: "Foodstuffs & Grains",
+        name: "Golden Penny Semovita",
+        price: 3000,
+        unit: "per bag",
+        img: "https://www.fmnfoods.com/wp-content/uploads/2020/06/ball-semovita-large.jpg"
+      },
+      {
+        id: 121,
+        category: "Foodstuffs & Grains",
+        name: "5kg Semovita",
+        price: 9000,
+        unit: "per bag",
+        img: "https://www.pricepally.com/_next/image?url=https%3A%2F%2Fpp-new-node-medusa-prod-bucket.s3.us-east-1.amazonaws.com%2FOtKHIzAwUzyHzax9L5ZyEbTt1b2m46ztJLeNjPEN-1718652559790.jpg&w=3840&q=75"
+      },
+      {
+        id: 123,
+        category: "Foodstuffs & Grains",
+        name: "Fufu",
+        price: 100,
+        unit: "per one",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRBJy3ePIUzmbBL_bVVtT7J1jKrMlooLe-8Sw&s"
+      },
+      {
+        id: 124,
+        category: "Foodstuffs & Grains",
+        name: "Cocoyam",
+        price: 1000,
+        unit: "per one",
+        img: "https://mdgroceries.com/wp-content/uploads/2024/03/images-100-e1709754385400.jpeg"
+      },
+      {
+        id: 125,
+        category: "Foodstuffs & Grains",
+        name: "Egusi Seed",
+        price: 700,
+        unit: "per cup",
+        img: "https://stermart.com/wp-content/uploads/2023/10/stermart-marketplace-egusi-melon-seeds-shipping-in-usa-buy-and-shop-online-marketplace.png"
+      },
+      {
+        id: 126,
+        category: "Foodstuffs & Grains",
+        name: "Ogbono Seed",
+        price: 3000,
+        unit: "per cup",
+        img: "https://humblesagefood.com/wp-content/uploads/ogbono.jpg"
+      },
+      {
+        id: 127,
+        category: "Foodstuffs & Grains",
+        name: "Groundnut Seed",
+        price: 1000,
+        unit: "per cup",
+        img: "https://vrmshoppe.com/wp-content/uploads/2021/05/groundnut-250x250-1.jpg"
+      },
+      {
+        id: 128,
+        category: "Foodstuffs & Grains",
+        name: "Achi Powder",
+        price: 500,
+        unit: "per wrap",
+        img: "https://freshtodommot.com/cdn/shop/products/download_96eb6114-eb19-4bc2-a42f-381685449922.jpg?v=1648120802"
+      },
+      {
+        id: 129,
+        category: "Foodstuffs & Grains",
+        name: "Ofo Powder",
+        price: 500,
+        unit: "per wrap",
+        img: "https://www.pricepally.com/_next/image?url=https%3A%2F%2Fpp-new-node-medusa-prod-bucket.s3.us-east-1.amazonaws.com%2FYam%20Flour%20(1kg)-1729784082077.jpg&w=3840&q=75"
+      },
+      {
+        id: 130,
+        category: "Foodstuffs & Grains",
+        name: "Crayfish",
+        price: 1000,
+        unit: "per pack",
+        img: "https://africanunique.com/cdn/shop/products/Crayfishwholedried_2214f019-6003-4618-b32e-6d8a4aa06872.jpg?v=1609180118"
+      },
+      {
+        id: 131,
+        category: "Foodstuffs & Grains",
+        name: "Honeywell Wheat Flour",
+        price: 8000,
+        unit: "per bag",
+        img: "https://24hoursmarket.com/wp-content/uploads/2020/04/1696409029378.jpg"
+      },
+      {
+        id: 132,
+        category: "Foodstuffs & Grains",
+        name: "Corn Flour",
+        price: 1000,
+        unit: "per pack",
+        img: "https://kudyunusbislar.com.ng/wp-content/uploads/2021/01/Latyf-Corn-Flour-300g.jpg"
+      },
+      {
+        id: 133,
+        category: "Foodstuffs & Grains",
+        name: "Fried Rice Spice",
+        price: 2000,
+        unit: "per pack",
+        img: "https://i0.wp.com/nextcashandcarry.com.ng/wp-content/uploads/2022/07/fr.jpg?fit=1000%2C1000&ssl=1"
+      },
+      {
+        id: 134,
+        category: "Foodstuffs & Grains",
+        name: "Spicy Fried Rice Spice",
+        price: 2000,
+        unit: "per pack",
+        img: "https://deeski.com/image/cache/catalog/Breakfast/20190815_103905-500x500.jpg"
+      },
+      {
+        id: 135,
+        category: "Foodstuffs & Grains",
+        name: "Nora Fried Rice Spice",
+        price: 1000,
+        unit: "per roll",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFmcN8ObOi2G4R4WtcDeUmd41CHPoro3N6-w&s"
+      },
+      {
+        id: 136,
+        category: "Foodstuffs & Grains",
+        name: "Wonda Jollof Rice Spice",
+        price: 1000,
+        unit: "per roll",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-oZgpDE2rCB4XV6kJCIBtVdQwzDKKEiHRmg&s"
+      },
+      {
+        id: 137,
+        category: "Foodstuffs & Grains",
+        name: "Nora Jollof Rice Spice",
+        price: 1000,
+        unit: "per roll",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-oZgpDE2rCB4XV6kJCIBtVdQwzDKKEiHRmg&s"
+      },
+      {
+        id: 138,
+        category: "Foodstuffs & Grains",
+        name: "Mr. Chef Jollof Rice Spice",
+        price: 1000,
+        unit: "per roll",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRj6Rb_uCP9DXk2UKpAMwypJacF400dApfeNQ&s"
+      },
+      {
+        id: 139,
+        category: "Foodstuffs & Grains",
+        name: "Onga Jollof",
+        price: 1000,
+        unit: "per sachet",
+        img: "https://i0.wp.com/nextcashandcarry.com.ng/wp-content/uploads/2022/03/onga-jollof-sachet.png?fit=550%2C733&ssl=1"
+      },
+      {
+        id: 140,
+        category: "Foodstuffs & Grains",
+        name: "Onga Stew",
+        price: 1000,
+        unit: "per pack",
+        img: "https://jenniesfoods.co.uk/wp-content/uploads/2018/02/271.jpg"
+      },
+      {
+        id: 141,
+        category: "Foodstuffs & Grains",
+        name: "Signature Jollof",
+        price: 1000,
+        unit: "per roll",
+        img: "https://shoprite.ng/wp-content/uploads/2023/06/Seasoning-Powder-Jollof-Maggi-8G-52.99.jpg"
+      },
+      {
+        id: 142,
+        category: "Foodstuffs & Grains",
+        name: "Jollof Spice",
+        price: 2000,
+        unit: "per pack",
+        img: "https://mile12messenger.com/wp-content/uploads/2023/08/MartKing-Spice-Jollof-rice.jpg"
+      },
+      {
+        id: 143,
+        category: "Foodstuffs & Grains",
+        name: "Thyme Spice",
+        price: 2000,
+        unit: "per pack",
+        img: "https://nextcashandcarry.com.ng/wp-content/uploads/2022/10/gro_gel_thyme_01_j.jpeg"
+      },
+      {
+        id: 144,
+        category: "Foodstuffs & Grains",
+        name: "Sachet Thyme",
+        price: 1000,
+        unit: "per roll",
+        img: "https://foodieng.com/wp-content/uploads/2022/07/tiger-thyme-leaves.png"
+      },
+      {
+        id: 145,
+        category: "Foodstuffs & Grains",
+        name: "Thyme",
+        price: 1000,
+        unit: "per pack",
+        img: "https://charissasupermart.com.ng/wp-content/uploads/2024/09/download-25-1.jpeg"
+      },
+      {
+        id: 146,
+        category: "Foodstuffs & Grains",
+        name: "Benny Spice",
+        price: 3500,
+        unit: "per pack",
+        img: "https://www.ogbete.com.ng/wp-content/uploads/2020/06/Benny-Stock-Powder-42x17g.png"
+      },
+      {
+        id: 147,
+        category: "Foodstuffs & Grains",
+        name: "Kitchen Glory",
+        price: 2000,
+        unit: "per roll",
+        img: "https://texfo.ng/file/texfo-kitchen-glory.jpg"
+      },
+      {
+        id: 148,
+        category: "Foodstuffs & Grains",
+        name: "Mivina Spice",
+        price: 2000,
+        unit: "per roll",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQwvgSHcl1NWRRqsMvBr-6lTaCK3LipxKw3HQ&s"
+      },
+      {
+        id: 149,
+        category: "Foodstuffs & Grains",
+        name: "Super Pack Indomie",
+        price: 400,
+        unit: "per one",
+        img: "https://pp-new-node-medusa-prod-bucket.s3.us-east-1.amazonaws.com/Gallery-2024-04-03-02-53-27-3165-1719257447165.jpg"
+      },
+      {
+        id: 150,
+        category: "Foodstuffs & Grains",
+        name: "Super Pack Indomie Carton",
+        price: 17000,
+        unit: "per carton",
+        img: "https://rhegzor.com/public/uploads/all/8OWGZJI5JA5Gohn6QhnuzK7mCC0nygmer3nobAE2.png"
+      },
+      {
+        id: 151,
+        category: "Foodstuffs & Grains",
+        name: "Super Pack Onion Flavour",
+        price: 500,
+        unit: "per one",
+        img: "https://waziri.ng/wp-content/uploads/2023/12/Indomie-Onion-flavour.jpg"
+      },
+      {
+        id: 152,
+        category: "Foodstuffs & Grains",
+        name: "Super Pack Onion Carton",
+        price: 25000,
+        unit: "per carton",
+        img: "https://247foods.ng/wp-content/uploads/2025/03/Indomie-Super-Pack-Onion.jpg"
+      },
+      {
+        id: 153,
+        category: "Foodstuffs & Grains",
+        name: "Indomitables",
+        price: 200,
+        unit: "per one",
+        img: "https://www.ogbete.com.ng/wp-content/uploads/2020/06/1.jpg"
+      },
+      {
+        id: 154,
+        category: "Foodstuffs & Grains",
+        name: "Indomitables Carton",
+        price: 12000,
+        unit: "per carton",
+        img: "https://www.ogbete.com.ng/wp-content/uploads/2020/06/1.jpg"
+      },
+      {
+        id: 155,
+        category: "Foodstuffs & Grains",
+        name: "Hungry Man Size",
+        price: 800,
+        unit: "per one",
+        img: "https://thericeman.com.ng/wp-content/uploads/2022/06/WhatsApp-Image-2022-05-30-atmm.jpg"
+      },
+      {
+        id: 156,
+        category: "Foodstuffs & Grains",
+        name: "Hungry Man Size Carton",
+        price: 25000,
+        unit: "per carton",
+        img: "https://thericeman.com.ng/wp-content/uploads/2022/06/WhatsApp-Image-2022-05-30-atmm.jpg"
+      },
+      {
+        id: 157,
+        category: "Foodstuffs & Grains",
+        name: "Hungry Man Size Onion Flavour",
+        price: 900,
+        unit: "per one",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn6It62xjm78MhzwbrbO9QboWameiz2sscIF8OBGyTLPmKMD09N2CWGNwtD1HaY6-m1ck&usqp=CAU"
+      },
+      {
+        id: 158,
+        category: "Foodstuffs & Grains",
+        name: "Hungry Man Size Onion Flavour Carton",
+        price: 30000,
+        unit: "per carton",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTn6It62xjm78MhzwbrbO9QboWameiz2sscIF8OBGyTLPmKMD09N2CWGNwtD1HaY6-m1ck&usqp=CAU"
+      },
+      {
+        id: 159,
+        category: "Foodstuffs & Grains",
+        name: "Belle Full Indomie",
+        price: 1500,
+        unit: "per one",
+        img: "https://www.gbnfarms.com/cdn/shop/products/indomie_bellefull.png?v=1625058754"
+      },
+      {
+        id: 160,
+        category: "Foodstuffs & Grains",
+        name: "Belle Full Indomie Carton",
+        price: 45000,
+        unit: "per carton",
+        img: "https://www.gbnfarms.com/cdn/shop/products/indomie_bellefull.png?v=1625058754"
+      },
+      {
+        id: 161,
+        category: "Foodstuffs & Grains",
+        name: "Minimie 100g",
+        price: 350,
+        unit: "per piece",
+        img: "https://megacare.ng/media/image/BTK_6299_d530fIk.webp"
+      },
+      {
+        id: 162,
+        category: "Foodstuffs & Grains",
+        name: "Minimie 100g Carton",
+        price: 25000,
+        unit: "per carton",
+        img: "https://megacare.ng/media/image/BTK_6299_d530fIk.webp"
+      },
+      {
+        id: 163,
+        category: "Foodstuffs & Grains",
+        name: "Minimie 70g",
+        price: 200,
+        unit: "per piece",
+        img: "https://www-konga-com-res.cloudinary.com/f_auto,fl_lossy,dpr_3.0,q_auto/media/catalog/product/Q/F/225603_1708858004.jpg"
+      },
+      {
+        id: 164,
+        category: "Foodstuffs & Grains",
+        name: "Minimie 70g Carton",
+        price: 15000,
+        unit: "per carton",
+        img: "https://www-konga-com-res.cloudinary.com/f_auto,fl_lossy,dpr_3.0,q_auto/media/catalog/product/Q/F/225603_1708858004.jpg"
+      },
+      {
+        id: 165,
+        category: "Foodstuffs & Grains",
+        name: "Golden Penny Noodles 70g",
+        price: 200,
+        unit: "per piece",
+        img: "https://www.pricepally.com/_next/image?url=https%3A%2F%2Fpp-new-node-medusa-prod-bucket.s3.us-east-1.amazonaws.com%2Findomie-chicken-flavour-lg-1718901640509.jpg&w=3840&q=75"
+      },
+      {
+        id: 166,
+        category: "Foodstuffs & Grains",
+        name: "Golden Penny Noodles 70g Carton",
+        price: 15000,
+        unit: "per carton",
+        img: "https://24hoursmarket.com/wp-content/uploads/2020/04/1709196706764.jpg"
+      },
+      {
+        id: 167,
+        category: "Foodstuffs & Grains",
+        name: "Tummy Tummy 70g",
+        price: 200,
+        unit: "per piece",
+        img: "https://uzoebo.com/images/uzoebo/1628009517_tummy_tummy_70g.jpg"
+      },
+      {
+        id: 168,
+        category: "Foodstuffs & Grains",
+        name: "Tummy Tummy 70g Carton",
+        price: 15000,
+        unit: "per carton",
+        img: "https://uzoebo.com/images/uzoebo/1628009517_tummy_tummy_70g.jpg"
+      },
+      {
+        id: 169,
+        category: "Foodstuffs & Grains",
+        name: "Tummy Tummy 120g",
+        price: 400,
+        unit: "per one",
+        img: "https://dimsaleglobal.com/wp-content/uploads/2021/06/Tummy-Tummy-Instant-Noodles.jpg"
+      },
+      {
+        id: 170,
+        category: "Foodstuffs & Grains",
+        name: "Tummy Tummy 120g Carton",
+        price: 25000,
+        unit: "per carton",
+        img: "https://dimsaleglobal.com/wp-content/uploads/2021/06/Tummy-Tummy-Instant-Noodles.jpg"
+      },
+      {
+        id: 171,
+        category: "Foodstuffs & Grains",
+        name: "Supreme Indomie 120g",
+        price: 400,
+        unit: "per piece",
+        img: "https://kudyunusbislar.com.ng/wp-content/uploads/2020/03/Supreme-Instant-Noodles-Tasty-Chicken-120g-x-8-x-5.jpg"
+      },
+      {
+        id: 172,
+        category: "Foodstuffs & Grains",
+        name: "Supreme Indomie 120g Carton",
+        price: 30000,
+        unit: "per carton",
+        img: "https://kudyunusbislar.com.ng/wp-content/uploads/2020/03/Supreme-Instant-Noodles-Tasty-Chicken-120g-x-8-x-5.jpg"
+      },
+      {
+        id: 173,
+        category: "Foodstuffs & Grains",
+        name: "Golden Penny Spaghetti",
+        price: 1200,
+        unit: "per one",
+        img: "https://www.supermart.ng/cdn/shop/files/spcgps892_93a348ef-6256-4d99-bda3-ebbd6bd1b7b0_grande.jpg?v=1739472145"
+      },
+      {
+        id: 174,
+        category: "Foodstuffs & Grains",
+        name: "Auntie B Spaghetti",
+        price: 1000,
+        unit: "per one",
+        img: "https://www.supermart.ng/cdn/shop/files/spmex3654.jpg?v=1689103197"
+      },
+      {
+        id: 175,
+        category: "Foodstuffs & Grains",
+        name: "Crown Spaghetti",
+        price: 1100,
+        unit: "per one",
+        img: "https://afrizonemart.com/wp-content/uploads/2022/11/Crown-Spaghetti-Premium-500g_23.png"
+      },
+      {
+        id: 176,
+        category: "Foodstuffs & Grains",
+        name: "Simply Spaghetti",
+        price: 4000,
+        unit: "per one",
+        img: "https://www.merciafoods.ng/wp-content/uploads/2023/03/SIMPLY-SPAGHETTI-1.jpg"
+      },
+      {
+        id: 177,
+        category: "Foodstuffs & Grains",
+        name: "Yam",
+        price: 5000,
+        unit: "per one",
+        img: "https://www.kara-kata.com/cdn/shop/products/Yam1_700x700.jpg?v=1657110418"
+      },
+      {
+        id: 178,
+        category: "Foodstuffs & Grains",
+        name: "Potatoes",
+        price: 1000,
+        unit: "per plate",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Nigerian_Sweet_Potato.jpg/1200px-Nigerian_Sweet_Potato.jpg"
+      },
+      {
+        id: 179,
+        category: "Foodstuffs & Grains",
+        name: "Plantain",
+        price: 5000,
+        unit: "per one",
+        img: "https://kmfoods.ng/wp-content/uploads/2020/10/WhatsApp-Image-2020-10-07-at-17.31.29.jpeg"
+      },
+      {
+        id: 180,
+        category: "Foodstuffs & Grains",
+        name: "Salt (Small)",
+        price: 200,
+        unit: "per pack",
+        img: "https://www.pricepally.com/_next/image?url=https%3A%2F%2Fpp-new-node-medusa-prod-bucket.s3.us-east-1.amazonaws.com%2FMr%20Chef%20Salt%20(250g)-1718226620060.jpg&w=3840&q=75"
+      },
+      {
+        id: 181,
+        category: "Foodstuffs & Grains",
+        name: "Salt (Big)",
+        price: 500,
+        unit: "per pack",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqdwX4Xojxs3RudssE0D93PsOsVXvac3BQ7g&s"
+      },
+      {
+        id: 182,
+        category: "Foodstuffs & Grains",
+        name: "Maggi Cube (Small Pack)",
+        price: 250,
+        unit: "per pack",
+        img: "https://www.supermart.ng/cdn/shop/files/aspar9000_300x_2x_60bead3d-fb98-4660-a8c4-a667901301fa.webp?v=1690142288"
+      },
+      {
+        id: 183,
+        category: "Foodstuffs & Grains",
+        name: "Maggi Cube (Big Pack)",
+        price: 800,
+        unit: "per pack",
+        img: "https://www.supermart.ng/cdn/shop/files/aspar9000_300x_2x_60bead3d-fb98-4660-a8c4-a667901301fa.webp?v=1690142288"
+      },
+      {
+        id: 184,
+        category: "Foodstuffs & Grains",
+        name: "Knorr Cubes",
+        price: 2500,
+        unit: "per pack",
+        img: "https://i0.wp.com/nextcashandcarry.com.ng/wp-content/uploads/2022/08/knorr-chicken-cubes.jpeg?fit=480%2C411&ssl=1"
+      },
+      {
+        id: 185,
+        category: "Foodstuffs & Grains",
+        name: "Mr. Chef Maggi Cube",
+        price: 2000,
+        unit: "per pack",
+        img: "https://pp-new-node-medusa-prod-bucket.s3.us-east-1.amazonaws.com/Mr%20Chef%20Chicken%20Flavour%20Cubes%20(1%20Pack)-1718998000775.jpg"
+      },
+      {
+        id: 188,
+        category: "Breakfast & Beverages",
+        name: "Milo Small Tin",
+        price: 9000,
+        unit: "per tin",
+        img: "https://24hoursmarket.com/wp-content/uploads/2022/09/1664294847310-1200x900.jpg"
+      },
+      {
+        id: 189,
+        category: "Breakfast & Beverages",
+        name: "Milo Big Tin",
+        price: 15000,
+        unit: "per tin",
+        img: "https://m.media-amazon.com/images/I/71qGUUYxTtL._AC_SL1500_.jpg"
+      },
+      {
+        id: 190,
+        category: "Breakfast & Beverages",
+        name: "Milo Small Refill",
+        price: 4500,
+        unit: "per refill",
+        img: "https://24hoursmarket.com/wp-content/uploads/2022/07/1702123242490.jpg"
+      },
+      {
+        id: 191,
+        category: "Breakfast & Beverages",
+        name: "Milo Big Refill",
+        price: 9000,
+        unit: "per refill",
+        img: "https://i.ebayimg.com/images/g/hn4AAOSwsiNj67fL/s-l1200.jpg"
+      },
+      {
+        id: 192,
+        category: "Breakfast & Beverages",
+        name: "Milo Sachet",
+        price: 2000,
+        unit: "per roll",
+        img: "https://pinkandpurple.ng/wp-content/uploads/2020/06/uploadjune7th-15-of-36.jpg"
+      },
+      {
+        id: 193,
+        category: "Breakfast & Beverages",
+        name: "Cowbell Chocolate Refill",
+        price: 4000,
+        unit: "per refill",
+        img: "https://shoprite.ng/wp-content/uploads/2023/05/Beverage-Choc-Cowbell-550G-Pack-1299.99-1059.99.jpg"
+      },
+      {
+        id: 194,
+        category: "Breakfast & Beverages",
+        name: "Cowbell Chocolate Sachet",
+        price: 1500,
+        unit: "per roll",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTBrOD1eAvd2LqRlsvXaQX6p0uT_RZpWTt1YQ&s"
+      },
+      {
+        id: 195,
+        category: "Breakfast & Beverages",
+        name: "Cowbell Chocolate Tin",
+        price: 7000,
+        unit: "per tin",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRqJ62zhOqipqHpwlj1VF3xxkHvCpIIF-ctRg&s"
+      },
+      {
+        id: 196,
+        category: "Breakfast & Beverages",
+        name: "Ovaltine Biggest Tin 1.2kg",
+        price: 20000,
+        unit: "per tin",
+        img: "https://nextcashandcarry.com.ng/wp-content/uploads/2022/08/ccrdp9mb6jlc2ms31xy5.jpg"
+      },
+      {
+        id: 197,
+        category: "Breakfast & Beverages",
+        name: "Ovaltine Big Tin 800g",
+        price: 15000,
+        unit: "per tin",
+        img: "https://freshtodommot.com/cdn/shop/products/ovaltine-malted-food-drink-tin-800-g.jpg?v=1599669016"
+      },
+      {
+        id: 198,
+        category: "Breakfast & Beverages",
+        name: "Ovaltine Small Tin 400g",
+        price: 4500,
+        unit: "per tin",
+        img: "https://i.ebayimg.com/images/g/gy0AAOSw5mln9soX/s-l300.jpg"
+      },
+      {
+        id: 199,
+        category: "Breakfast & Beverages",
+        name: "Ovaltine Refill",
+        price: 4500,
+        unit: "per refill",
+        img: "https://www.pricepally.com/_next/image?url=https%3A%2F%2Fpp-new-node-medusa-prod-bucket.s3.us-east-1.amazonaws.com%2Fimage%20(20)-1719228037028.webp&w=3840&q=75"
+      },
+      {
+        id: 200,
+        category: "Breakfast & Beverages",
+        name: "Ovaltine Sachet 3in1",
+        price: 3000,
+        unit: "per roll",
+        img: "https://shoprite.ng/wp-content/uploads/2023/06/Beverage-Malt-3In1-Ovaltine-27G-Sachet-99.99.jpg"
+      },
+      {
+        id: 201,
+        category: "Breakfast & Beverages",
+        name: "Ovaltine Sachet",
+        price: 2000,
+        unit: "per roll",
+        img: "https://www.mofemart.com/public/uploads/all/be1QtcWjjBK4vJqLKi3OcVxecW9H4YIuXeou40bL.webp"
+      },
+      {
+        id: 202,
+        category: "Breakfast & Beverages",
+        name: "Bournvita",
+        price: 6000,
+        unit: "per tin",
+        img: "https://addide.com/cdn/shop/products/CADBURY-BOURNVITA-500G_4757b7c6-5ef3-4b1e-b736-124da0794525.png?v=1623322747"
+      },
+      {
+        id: 203,
+        category: "Breakfast & Beverages",
+        name: "Nescafe Tin",
+        price: 3500,
+        unit: "per tin",
+        img: "https://www.supermart.ng/cdn/shop/files/sprnw1718_e013b071-f144-4ae3-804e-b0c6dadcba6e.jpg?v=1725486998"
+      },
+      {
+        id: 204,
+        category: "Breakfast & Beverages",
+        name: "Nescafe 3in1 Sachet",
+        price: 3000,
+        unit: "per roll",
+        img: "https://www-konga-com-res.cloudinary.com/f_auto,fl_lossy,dpr_3.0,q_auto/media/catalog/product/V/Y/233812_1727199102.jpg"
+      },
+      {
+        id: 205,
+        category: "Breakfast & Beverages",
+        name: "Peak Milk Small Tin",
+        price: 9000,
+        unit: "per tin",
+        img: "https://www.shopbee.com.my/storage/app/public/product/2024-01-07-659a0c6920364.png"
+      },
+      {
+        id: 206,
+        category: "Breakfast & Beverages",
+        name: "Peak Milk Big Tin",
+        price: 15000,
+        unit: "per tin",
+        img: "https://sellomarket.com/wp-content/uploads/2021/06/Peak-Instant-Full-Cream-Milk-Powder-Tin-2.5-kg.jpg"
+      },
+      {
+        id: 207,
+        category: "Breakfast & Beverages",
+        name: "Peak Milk Small Refill",
+        price: 5000,
+        unit: "per refill",
+        img: "https://www.ogbete.com.ng/wp-content/uploads/2020/05/PEAK-MILK-POWDER-REFILL-satchet-400G.jpg"
+      },
+      {
+        id: 208,
+        category: "Breakfast & Beverages",
+        name: "Peak Milk Big Refill",
+        price: 12000,
+        unit: "per refill",
+        img: "https://addide.com/cdn/shop/products/PEAK-MILK-REFILL-850g_a19709f6-c57f-4620-ae17-0d57f5a30b1c.jpg?v=1630330818"
+      },
+      {
+        id: 209,
+        category: "Breakfast & Beverages",
+        name: "Peak Milk Sachet",
+        price: 2000,
+        unit: "per roll",
+        img: "https://www.pricepally.com/_next/image?url=https%3A%2F%2Fpp-new-node-medusa-prod-bucket.s3.us-east-1.amazonaws.com%2Fimage%20(33)-1718985180461.webp&w=3840&q=75"
+      },
+      {
+        id: 210,
+        category: "Breakfast & Beverages",
+        name: "Cowbell Milk Tin",
+        price: 7000,
+        unit: "per tin",
+        img: "https://static.wixstatic.com/media/33d32f_42afdf6e09fe493e880b368dbe15a766~mv2.png"
+      },
+      {
+        id: 211,
+        category: "Breakfast & Beverages",
+        name: "Cowbell Milk Refill",
+        price: 4000,
+        unit: "per refill",
+        img: "https://www.pricepally.com/_next/image?url=https%3A%2F%2Fpp-new-node-medusa-prod-bucket.s3.us-east-1.amazonaws.com%2FCowbell%20Milk%20Refill%20(320g)-1718803821890.jpg&w=3840&q=75"
+      },
+      {
+        id: 212,
+        category: "Breakfast & Beverages",
+        name: "Cowbell Milk Sachet",
+        price: 1500,
+        unit: "per roll",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTq2j1Ai22o4pvvBpPawexKRNYFFRR1T6gspg&s"
+      },
+      {
+        id: 213,
+        category: "Breakfast & Beverages",
+        name: "Dano Milk 350g",
+        price: 4000,
+        unit: "per sachet",
+        img: "https://waziri.ng/wp-content/uploads/2023/12/Dano-Cool-Cow-Instant-Filled-Milk-Powder-350g-x-12-Sachets.jpg"
+      },
+      {
+        id: 214,
+        category: "Breakfast & Beverages",
+        name: "Dano Milk 800g",
+        price: 8000,
+        unit: "per sachet",
+        img: "https://sellomarket.com/wp-content/uploads/2021/06/Dano_cool_cow_instant_filled_milk_powder_sachet_800g.jpg"
+      },
+      {
+        id: 215,
+        category: "Breakfast & Beverages",
+        name: "Dano Milk Tin 400g",
+        price: 7000,
+        unit: "per tin",
+        img: "https://trustmall.africa/wp-content/uploads/2023/03/Untitled-design-2-7.png"
+      },
+      {
+        id: 216,
+        category: "Breakfast & Beverages",
+        name: "Dano Milk Tin 2.5kg",
+        price: 15000,
+        unit: "per tin",
+        img: "https://www.supermart.ng/cdn/shop/files/1492529757896_sparxyz1159_dano_cool_cow_instant_filled_milk_powder_tin_2-5_kg.jpg?v=1689022040"
+      },
+      {
+        id: 217,
+        category: "Breakfast & Beverages",
+        name: "Dano Milk Tin 900g",
+        price: 12000,
+        unit: "per tin",
+        img: "https://mall.qoop.ng/wp-content/uploads/2022/10/dano1.jpg"
+      },
+      {
+        id: 218,
+        category: "Breakfast & Beverages",
+        name: "Dano Milk Sachet",
+        price: 1500,
+        unit: "per roll",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRPpGvuvYN_waAf_vAx78sE6a6N9eH7v3HuJg&s"
+      },
+      {
+        id: 219,
+        category: "Breakfast & Beverages",
+        name: "Dano Slim 400g",
+        price: 6500,
+        unit: "per sachet",
+        img: "https://24hoursmarket.com/wp-content/uploads/2022/01/1665555661728-1200x1200.jpg"
+      },
+      {
+        id: 220,
+        category: "Breakfast & Beverages",
+        name: "Dano Slim Tin 900g",
+        price: 17000,
+        unit: "per tin",
+        img: "https://nextcashandcarry.com.ng/wp-content/uploads/2022/05/dano-slim-milk-powder-900g.jpg"
+      },
+      {
+        id: 221,
+        category: "Breakfast & Beverages",
+        name: "Dano Slim Tin 400g",
+        price: 12000,
+        unit: "per tin",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPtAKcIqvphNSNn5ice3Fq0dGwn1H8yUUmEHlWzBDB8nfsAi0S9_W8hcgqodwZfaUpesk&usqp=CAU"
+      },
+      {
+        id: 222,
+        category: "Breakfast & Beverages",
+        name: "Loya Milk Refill 350g",
+        price: 5000,
+        unit: "per sachet",
+        img: "https://www.pricepally.com/_next/image?url=https%3A%2F%2Fpp-new-node-medusa-prod-bucket.s3.us-east-1.amazonaws.com%2FLoya%20Milk%20Powder%20(320g)-1718913683477.jpg&w=3840&q=75"
+      },
+      {
+        id: 223,
+        category: "Breakfast & Beverages",
+        name: "Loya Milk Refill 750g",
+        price: 10000,
+        unit: "per sachet",
+        img: "https://waziri.ng/wp-content/uploads/2024/07/Loya-Milk-Refill-320g-x-12-Sachets-1.webp"
+      },
+      {
+        id: 224,
+        category: "Breakfast & Beverages",
+        name: "Loya Milk Tin 900g",
+        price: 20000,
+        unit: "per tin",
+        img: "https://dimsaleglobal.com/wp-content/uploads/2021/06/loyal-900g.jpg"
+      },
+      {
+        id: 225,
+        category: "Breakfast & Beverages",
+        name: "Loya Milk Tin 400g",
+        price: 10000,
+        unit: "per tin",
+        img: "https://addide.com/cdn/shop/products/unnamed_11_11040581-a8f6-4dab-8af8-a9c0bfebb368.jpg?v=1630331823"
+      },
+      {
+        id: 226,
+        category: "Breakfast & Beverages",
+        name: "Loya Milk Sachet",
+        price: 2000,
+        unit: "per roll",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTTOPbFUzeUbi0tKvvM6OkNYgUFEEX4xD0rGveAsUwfhaXbX957S4rwoJNv97da-cQqzw&usqp=CAU"
+      },
+      {
+        id: 227,
+        category: "Breakfast & Beverages",
+        name: "Miksi Milk Refill 400g",
+        price: 4000,
+        unit: "per refill",
+        img: "https://uzoebo.com/images/uzoebo/1628074396_miksi_360g.jpg"
+      },
+      {
+        id: 228,
+        category: "Breakfast & Beverages",
+        name: "Miksi Milk Refill 900g",
+        price: 8000,
+        unit: "per refill",
+        img: "https://www.supermart.ng/cdn/shop/files/1517222360621_stbspr4450_miksi_instant_filled_milk_powder_sachet_900_g.jpg?v=1689022219"
+      },
+      {
+        id: 229,
+        category: "Breakfast & Beverages",
+        name: "Miksi Milk Sachet",
+        price: 1500,
+        unit: "per roll",
+        img: "https://i0.wp.com/nextcashandcarry.com.ng/wp-content/uploads/2022/03/Miksi.png?fit=900%2C900&ssl=1"
+      },
+      {
+        id: 230,
+        category: "Breakfast & Beverages",
+        name: "Three Crown Milk Refill 350g",
+        price: 4000,
+        unit: "per refill",
+        img: "https://addide.com/cdn/shop/products/3crown_1_1024x.jpg?v=1620632585"
+      },
+      {
+        id: 231,
+        category: "Breakfast & Beverages",
+        name: "Three Crown Sachet Milk",
+        price: 1500,
+        unit: "per roll",
+        img: "https://www.supermart.ng/cdn/shop/files/dbk185.jpg?v=1689022702"
+      },
+      {
+        id: 232,
+        category: "Breakfast & Beverages",
+        name: "Kerrygold Tin 900g",
+        price: 15000,
+        unit: "per tin",
+        img: "https://www-konga-com-res.cloudinary.com/f_auto,fl_lossy,dpr_3.0,q_auto/media/catalog/product/I/R/222140_1720380116.jpg"
+      },
+      {
+        id: 233,
+        category: "Breakfast & Beverages",
+        name: "Kerrygold Tin 400g",
+        price: 7500,
+        unit: "per tin",
+        img: "https://allinonestore.ng/public/uploads/all/K0gXzWkD5MbjIjKffwgKZ3Br2GgC5mY1zboSKnCD.jpg"
+      },
+      {
+        id: 234,
+        category: "Breakfast & Beverages",
+        name: "Kerrygold Refill 320g",
+        price: 4500,
+        unit: "per refill",
+        img: "https://www.supermart.ng/cdn/shop/files/spar10586.jpg?v=1689065835"
+      },
+      {
+        id: 235,
+        category: "Breakfast & Beverages",
+        name: "Kerrygold Refill 850g",
+        price: 9000,
+        unit: "per refill",
+        img: "https://kudyunusbislar.com.ng/wp-content/uploads/2021/01/Kerrygold-Avantage-Instant-Milk-Powder-850g.jpg"
+      },
+      {
+        id: 236,
+        category: "Breakfast & Beverages",
+        name: "Peak Milk Liquid",
+        price: 900,
+        unit: "per tin",
+        img: "https://cdn.quickmart.com/products_images/Peak_liquid_milk_Nig20200203102404129799-20220406073533461915.jpg"
+      },
+      {
+        id: 237,
+        category: "Breakfast & Beverages",
+        name: "Peak Milk Liquid Tin Filled",
+        price: 700,
+        unit: "per tin",
+        img: "https://www.peakmilk.com.ng/wp-content/uploads/2022/03/c7f13b69-b90d-4818-a76c-cee34d975cb5.png"
+      },
+      {
+        id: 238,
+        category: "Breakfast & Beverages",
+        name: "Three Crown Liquid Tin",
+        price: 700,
+        unit: "per tin",
+        img: "https://shoponclick.ng/storage/2020/08/three-crowns-evaporated-milk-150g.jpg"
+      },
+      {
+        id: 239,
+        category: "Breakfast & Beverages",
+        name: "Popular Liquid Milk Tin",
+        price: 700,
+        unit: "per tin",
+        img: "https://shoponclick.ng/storage/2020/08/popular-liquid-milk.jpg"
+      },
+      {
+        id: 240,
+        category: "Breakfast & Beverages",
+        name: "Sachet Peak Milk Liquid Filled",
+        price: 1500,
+        unit: "per roll",
+        img: "https://chomart.com/storage/images/peak-evaporated-filled-milk-59g-x-24-w1l8p41903.webp"
+      },
+      {
+        id: 241,
+        category: "Breakfast & Beverages",
+        name: "Three Crown Sachet Milk Liquid",
+        price: 1500,
+        unit: "per roll",
+        img: "https://deeski.com/image/cache/catalog/aaa/new%20Three%20Crowns%20Tetra%2069g-500x500.jpg"
+      },
+      {
+        id: 242,
+        category: "Breakfast & Beverages",
+        name: "Sachet Hollandia Milk",
+        price: 1500,
+        unit: "per roll",
+        img: "https://shoprite.ng/wp-content/uploads/2023/05/Evaporated-Milk-Hollandia-50G-119.99-104.99.jpg"
+      },
+      {
+        id: 243,
+        category: "Breakfast & Beverages",
+        name: "Hollandia Evaporated Milk Liquid",
+        price: 500,
+        unit: "per tin",
+        img: "https://shoprite.ng/wp-content/uploads/2023/05/Evaporatd-Milk-Full-Crm-Hollandia-120G-274.99-209.99.jpg"
+      },
+      {
+        id: 235,
+        category: "Protein & Meat",
+        name: "Frozen Chicken",
+        price: 7500,
+        unit: "per kilo",
+        img: "https://noiler.net/wp-content/uploads/2024/02/image-2.png"
+      },
+      {
+        id: 236,
+        category: "Protein & Meat",
+        name: "Frozen Chicken Wings",
+        price: 5000,
+        unit: "per kilo",
+        img: "https://cdn.shopify.com/s/files/1/1785/5627/files/beauty_of_frozen_chicken_wings_1000x.jpg?v=1713945540"
+      },
+      {
+        id: 237,
+        category: "Protein & Meat",
+        name: "Frozen Turkey",
+        price: 9000,
+        unit: "per kilo",
+        img: "https://www.pricepally.com/_next/image?url=https%3A%2F%2Fpp-new-node-medusa-prod-bucket.s3.us-east-1.amazonaws.com%2Fturkey%20full%20wings-1725267108642.jpg&w=3840&q=75"
+      },
+      {
+        id: 238,
+        category: "Protein & Meat",
+        name: "Frozen Goat Meat",
+        price: 5000,
+        unit: "per kilo",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQnVPxK4zzhy_qtFf2FvyKdpKjkQKE7tF0q6Ux-M7nCnaJl-IpQcSfvcLE-Rec87o1A10Q&usqp=CAU"
+      },
+      {
+        id: 239,
+        category: "Protein & Meat",
+        name: "Frozen Beef",
+        price: 5000,
+        unit: "per kilo",
+        img: "https://freshtodommot.com/cdn/shop/collections/frozen_meat.jpg?v=1589672262"
+      },
+      {
+        id: 240,
+        category: "Protein & Meat",
+        name: "Frozen Pork Meat",
+        price: 5000,
+        unit: "per kilo",
+        img: "https://img.freepik.com/premium-photo/fresh-pork-sale-market_43946-65.jpg"
+      },
+      {
+        id: 241,
+        category: "Protein & Meat",
+        name: "Frozen Titus Fish",
+        price: 5500,
+        unit: "per kilo",
+        img: "https://africanmarketdubai.com/wp-content/uploads/2021/01/f8ab21aa-f5d5-497a-8ef6-313054942af2.jpg"
+      },
+      {
+        id: 242,
+        category: "Protein & Meat",
+        name: "Frozen Sharwa Fish",
+        price: 3500,
+        unit: "per kilo",
+        img: "https://obaspalacefoods.com.ng/wp-content/uploads/2024/02/shawa-c.png"
+      },
+      {
+        id: 243,
+        category: "Protein & Meat",
+        name: "Panla Fish",
+        price: 2000,
+        unit: "per kilo",
+        img: "https://freshtodommot.com/cdn/shop/products/eja-kika-smoked-panla.jpg?v=1591946606"
+      },
+      {
+        id: 244,
+        category: "Protein & Meat",
+        name: "Catfish",
+        price: 5000,
+        unit: "per kilo",
+        img: "https://images.thefishsite.com/fish/articles/africa/catfish-at-slaughterweight.jpg?width=420&height=0"
+      },
+      {
+        id: 245,
+        category: "Protein & Meat",
+        name: "Smoked Titus Fish",
+        price: 7000,
+        unit: "per kilo",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRuv9EyZbZ_lrNgdMh-zdkKJRK3zCQ1Se_7OKoPuX-h5ZRxl2hO8-RGLcXc15oAC51xIhI&usqp=CAU"
+      },
+      {
+        id: 246,
+        category: "Protein & Meat",
+        name: "Dried Fish",
+        price: 7000,
+        unit: "per kilo",
+        img: "https://m.media-amazon.com/images/I/51pj9wKvWfL._UF350,350_QL80_.jpg"
+      },
+      {
+        id: 247,
+        category: "Protein & Meat",
+        name: "Stockfish",
+        price: 5000,
+        unit: "per kilo",
+        img: "https://www.pricepally.com/_next/image?url=https%3A%2F%2Fpp-new-node-medusa-prod-bucket.s3.us-east-1.amazonaws.com%2FStockfish%20Panla%20-%20Body%20500g-1725304307795.jpg&w=3840&q=75"
+      },
+      {
+        id: 248,
+        category: "Protein & Meat",
+        name: "Crate of Eggs",
+        price: 7000,
+        unit: "per crate",
+        img: "https://texfo.ng/file/texfo-eggs.jpg"
+      },
+      {
+        id: 249,
+        category: "Protein & Meat",
+        name: "Eggs (15 pieces)",
+        price: 3500,
+        unit: "per pack",
+        img: "https://s.alicdn.com/@sc04/kf/H53e3e6fbf89343ed94921cfd6354df94q.jpg_300x300.jpg"
+      },
+      {
+        id: 250,
+        category: "Protein & Meat",
+        name: "Eggs (6 pieces)",
+        price: 1500,
+        unit: "per pack",
+        img: "https://m.media-amazon.com/images/I/61eR2kz6SLL.jpg"
+      },
+      {
+        id: 251,
+        category: "Protein & Meat",
+        name: "Pomo",
+        price: 1000,
+        unit: "per 5 pieces",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMg0ilajgXrKfYecVNlLSEM6-oL8jgdmVMow&s"
+      },
+      {
+        id: 248,
+        category: "Snacks & Drinks",
+        name: "Gala Sausage Roll",
+        price: 200,
+        unit: "per one",
+        img: "https://www.afromanshop.lt/wp-content/uploads/2021/03/nigeria-gala-snack.jpg"
+      },
+      {
+        id: 249,
+        category: "Snacks & Drinks",
+        name: "Gala Pack",
+        price: 2000,
+        unit: "per pack",
+        img: "https://products.contact/335-large_default/gala-sausage-roll-cocktail.jpg"
+      },
+      {
+        id: 250,
+        category: "Snacks & Drinks",
+        name: "Superbite",
+        price: 200,
+        unit: "per one",
+        img: "https://www.brandessencenigeria.com/wp-content/uploads/2022/07/SuperBite-85g-Pack-Size.jpeg"
+      },
+      {
+        id: 251,
+        category: "Snacks & Drinks",
+        name: "Meat Pie",
+        price: 900,
+        unit: "per one",
+        img: "https://i.ytimg.com/vi/rIFjzoIxyqc/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDrBVAM7HLLAhGl_FcWshqC2fWcmw"
+      },
+      {
+        id: 252,
+        category: "Snacks & Drinks",
+        name: "Fish Roll",
+        price: 700,
+        unit: "per one",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrpHQ9-L4gB8HCYuwC886Ws0tPsqzJg1PLEg&s"
+      },
+      {
+        id: 253,
+        category: "Snacks & Drinks",
+        name: "Sausage Roll (1)",
+        price: 500,
+        unit: "per one",
+        img: "https://i.pinimg.com/564x/e9/c9/58/e9c9580b9e931ecf393a272538c44b68.jpg"
+      },
+      {
+        id: 254,
+        category: "Snacks & Drinks",
+        name: "Sausage Roll (2)",
+        price: 500,
+        unit: "per one",
+        img: "https://i.ytimg.com/vi/bk0vfrOQLVY/sddefault.jpg"
+      },
+      {
+        id: 255,
+        category: "Snacks & Drinks",
+        name: "Egg Roll",
+        price: 500,
+        unit: "per one",
+        img: "https://www.bellanaija.com/wp-content/uploads/2025/01/maxresdefault-3.jpg"
+      },
+      {
+        id: 256,
+        category: "Snacks & Drinks",
+        name: "Puff Puff",
+        price: 100,
+        unit: "per one",
+        img: "https://bake.com.ng/wp-content/uploads/2024/11/How-To-Make-Puff-Puff-480x270-1.jpg"
+      },
+      {
+        id: 257,
+        category: "Snacks & Drinks",
+        name: "Shortbread",
+        price: 3000,
+        unit: "per pack",
+        img: "https://shoprite.ng/wp-content/uploads/2023/04/BISCUITS-SHORTBREAD-MCVITIES-280G-2099.99.jpg"
+      },
+      {
+        id: 258,
+        category: "Snacks & Drinks",
+        name: "Digestive Chocolate",
+        price: 1500,
+        unit: "per pack",
+        img: "https://cartnear.s3.us-east-2.amazonaws.com/ng/e8bcee0ab45453e7b3477dd38583b680.jpg"
+      },
+      {
+        id: 259,
+        category: "Snacks & Drinks",
+        name: "Digestive Milk",
+        price: 1500,
+        unit: "per pack",
+        img: "https://ghbasket.com/wp-content/uploads/2020/04/Digestive-Milk-Chocolate-250g.jpg"
+      },
+      {
+        id: 260,
+        category: "Snacks & Drinks",
+        name: "Beloxxi Big",
+        price: 500,
+        unit: "per pack",
+        img: "https://www-konga-com-res.cloudinary.com/f_auto,fl_lossy,dpr_3.0,q_auto/media/catalog/product/W/W/171893_1672672951.jpg"
+      },
+      {
+        id: 261,
+        category: "Snacks & Drinks",
+        name: "Beloxxi Small",
+        price: 150,
+        unit: "per pack",
+        img: "https://www-konga-com-res.cloudinary.com/f_auto,fl_lossy,dpr_3.0,q_auto/media/catalog/product/V/Q/221661_1698903223.jpg"
+      },
+      {
+        id: 262,
+        category: "Snacks & Drinks",
+        name: "Chicken Pie",
+        price: 1000,
+        unit: "per one",
+        img: "https://immaculateruemu.com/wp-content/uploads/2021/11/B1504DE3-45FB-4A24-BC91-5D1110D3C81E-1-500x500.jpg"
+      },
+      {
+        id: 263,
+        category: "Snacks & Drinks",
+        name: "Bottled Groundnut",
+        price: 4500,
+        unit: "per bottle",
+        img: "https://mdgroceries.com/wp-content/uploads/2024/03/groundnut-bottle.jpg"
+      },
+      {
+        id: 264,
+        category: "Snacks & Drinks",
+        name: "Bottled Cashewnut",
+        price: 5000,
+        unit: "per bottle",
+        img: "https://soritesuperstore.com.ng/wp-content/uploads/2024/01/DE-BOSS-CASHEW-NUT-BOTTLE.jpg"
+      },
+      {
+        id: 265,
+        category: "Snacks & Drinks",
+        name: "Plastic Coke",
+        price: 500,
+        unit: "per bottle",
+        img: "https://www.supermart.ng/cdn/shop/files/1499346318079_spar2138_coca_cola_coke_pet_bottle_35_cl.jpg?v=1689111577"
+      },
+      {
+        id: 266,
+        category: "Snacks & Drinks",
+        name: "Can Coke",
+        price: 600,
+        unit: "per can",
+        img: "https://24hoursmarket.com/wp-content/uploads/2022/09/IMG_20220923_140223.png"
+      },
+      {
+        id: 267,
+        category: "Snacks & Drinks",
+        name: "Plastic Fanta",
+        price: 500,
+        unit: "per bottle",
+        img: "https://shoprite.ng/wp-content/uploads/2023/04/p75.jpg"
+      },
+      {
+        id: 268,
+        category: "Snacks & Drinks",
+        name: "Can Fanta",
+        price: 600,
+        unit: "per can",
+        img: "https://www.supermart.ng/cdn/shop/files/sprnw1541.jpg?v=1689112894"
+      },
+      {
+        id: 269,
+        category: "Snacks & Drinks",
+        name: "Can Maltina",
+        price: 700,
+        unit: "per can",
+        img: "https://shoprite.ng/wp-content/uploads/2023/04/Malt-N-Alc-Maltina-330Ml-Can209.99_269.99.jpg"
+      },
+      {
+        id: 270,
+        category: "Snacks & Drinks",
+        name: "Can Malta Guinness",
+        price: 700,
+        unit: "per can",
+        img: "https://www.drinksonline.store/wp-content/uploads/2020/11/Guinness_Malta_Nigeria_330ML_StubbyCan-2-1.png"
+      },
+      {
+        id: 271,
+        category: "Snacks & Drinks",
+        name: "Dubic Malt",
+        price: 700,
+        unit: "per can",
+        img: "https://shoprite.ng/wp-content/uploads/2023/06/Malt-Non-Alcoholic-Dubic-330Ml-Can-259.99.jpg"
+      },
+      {
+        id: 272,
+        category: "Snacks & Drinks",
+        name: "Hi Malt",
+        price: 600,
+        unit: "per can",
+        img: "https://www.supermart.ng/cdn/shop/files/spbvot2011.jpg?v=1744048215"
+      },
+      {
+        id: 273,
+        category: "Snacks & Drinks",
+        name: "Beta Malt",
+        price: 700,
+        unit: "per can",
+        img: "https://products.contact/259-large_default/beta-malt-can-330ml.jpg"
+      },
+      {
+        id: 274,
+        category: "Snacks & Drinks",
+        name: "Amstel Malt (1)",
+        price: 700,
+        unit: "per can",
+        img: "https://afrimartuk.com/wp-content/uploads/2024/10/IMG_1135.jpeg"
+      },
+      {
+        id: 275,
+        category: "Snacks & Drinks",
+        name: "Amstel Malt (2)",
+        price: 800,
+        unit: "per can",
+        img: "https://addide.com/cdn/shop/files/Amstel..._1024x.jpg?v=1741876863"
+      },
+      {
+        id: 276,
+        category: "Snacks & Drinks",
+        name: "Heineken (1)",
+        price: 1000,
+        unit: "per bottle",
+        img: "https://www.theboogaloobali.com/wp-content/uploads/heineken-beer.png"
+      },
+      {
+        id: 277,
+        category: "Snacks & Drinks",
+        name: "Trophy",
+        price: 1000,
+        unit: "per can",
+        img: "https://addide.com/cdn/shop/products/1_35.jpg?v=1625501054"
+      },
+      {
+        id: 278,
+        category: "Snacks & Drinks",
+        name: "Heineken (2)",
+        price: 1000,
+        unit: "per can",
+        img: "https://www.supermart.ng/cdn/shop/files/spspbe705_0854ce58-fddf-44a3-882a-0f351ed9f4ca.jpg?v=1696254393"
+      },
+      {
+        id: 279,
+        category: "Snacks & Drinks",
+        name: "33 Beer",
+        price: 1000,
+        unit: "per can",
+        img: "https://www.supermart.ng/cdn/shop/products/33-Export-Lager-Beer-Can-50-cl-Supermart-ng-3951.jpg?v=1690429017"
+      },
+      {
+        id: 280,
+        category: "Snacks & Drinks",
+        name: "Star",
+        price: 1000,
+        unit: "per can",
+        img: "https://www.supermart.ng/cdn/shop/files/sprnw1088_20_2.jpg?v=1689899920"
+      },
+      {
+        id: 281,
+        category: "Snacks & Drinks",
+        name: "Life",
+        price: 1000,
+        unit: "per bottle",
+        img: "https://drinkallotters.com.ng/wp-content/uploads/2019/08/images-3.jpg"
+      },
+      {
+        id: 282,
+        category: "Snacks & Drinks",
+        name: "Budweiser",
+        price: 1500,
+        unit: "per can",
+        img: "https://www.supermart.ng/cdn/shop/files/stbspr506.jpg?v=1688693020"
+      },
+      {
+        id: 283,
+        category: "Snacks & Drinks",
+        name: "Origin",
+        price: 1000,
+        unit: "per can",
+        img: "https://addide.com/cdn/shop/products/orijionrtdcan3.jpg?v=1629816054"
+      },
+      {
+        id: 284,
+        category: "Snacks & Drinks",
+        name: "Goldberger",
+        price: 1000,
+        unit: "per bottle",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR6lGemq9vNvCEdBlNCBmzoNe1Tifoi-ArTOg&s"
+      },
+      {
+        id: 285,
+        category: "Snacks & Drinks",
+        name: "Guinness Stout",
+        price: 1500,
+        unit: "per can",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSH9j8CYJLXLQ6RM9wfKPI-rTGYQPh2MSbNQWfIBtor35MwGGHEo8XKQmm313piHSZ2fbc&usqp=CAU"
+      },
+      {
+        id: 286,
+        category: "Snacks & Drinks",
+        name: "Hero",
+        price: 1000,
+        unit: "per bottle",
+        img: "https://www.nawewee.com/wp-content/uploads/2021/09/hero_beer-can.jpg"
+      },
+      {
+        id: 287,
+        category: "Snacks & Drinks",
+        name: "Smirnoff Ice",
+        price: 1000,
+        unit: "per bottle",
+        img: "https://fromatoz.com.ng/wp-content/uploads/2024/07/WhatsApp-Image-2024-07-16-at-1.34.32-PM.jpeg"
+      },
+      {
+        id: 288,
+        category: "Snacks & Drinks",
+        name: "Pure Heaven",
+        price: 1000,
+        unit: "per bottle",
+        img: "https://www.ziingofood.com.ng/public/uploads/restaurant/items/item816918942.png"
+      },
+      {
+        id: 289,
+        category: "Snacks & Drinks",
+        name: "Ginger Beer",
+        price: 1000,
+        unit: "per can",
+        img: "https://www.supermart.ng/cdn/shop/files/spmrt017.jpg?v=1689112247"
+      },
+      {
+        id: 290,
+        category: "Snacks & Drinks",
+        name: "Schweppes",
+        price: 800,
+        unit: "per can",
+        img: "https://www.supermart.ng/cdn/shop/files/sprnw1547.jpg?v=1692264421"
+      },
+      {
+        id: 291,
+        category: "Snacks & Drinks",
+        name: "Fayrouz",
+        price: 900,
+        unit: "per can",
+        img: "https://i1.wp.com/beverageindustrynews.com.ng/wp-content/uploads/2019/12/fayrouz_pineapple_flavour-e1576082214547.jpg?fit=258%2C540&ssl=1"
+      },
+      {
+        id: 292,
+        category: "Snacks & Drinks",
+        name: "7Up",
+        price: 700,
+        unit: "per can",
+        img: "https://www.nawewee.com/wp-content/uploads/2021/06/7Up-Can-Soft-Drink.jpg"
+      },
+      {
+        id: 293,
+        category: "Snacks & Drinks",
+        name: "Monster Energy Drink",
+        price: 1500,
+        unit: "per can",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTUSWM85q4vMn_2M55YQc-VZgBwhW3BEZhKe9GgeB8LoDNDY2yjPcWGWM8NduH2LeLVqBA&usqp=CAU"
+      },
+      {
+        id: 294,
+        category: "Snacks & Drinks",
+        name: "Black Energy Drink",
+        price: 1500,
+        unit: "per can",
+        img: "https://depozituldeapa.ro/wp-content/uploads/2024/05/black-energy-regular.jpg"
+      },
+      {
+        id: 295,
+        category: "Snacks & Drinks",
+        name: "Sprite",
+        price: 700,
+        unit: "per can",
+        img: "https://www.supermart.ng/cdn/shop/files/spbvcd1500.png?v=1689112076"
+      },
+      {
+        id: 296,
+        category: "Snacks & Drinks",
+        name: "Fearless Energy Drink",
+        price: 700,
+        unit: "per bottle",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-tUe-iFPxJflSjUwI_60fdLMMQZ8DVU0Uzg&s"
+      },
+      {
+        id: 297,
+        category: "Snacks & Drinks",
+        name: "Climax Energy Drink",
+        price: 800,
+        unit: "per can",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSfF6lHV_jtQD2aoGzJF0D3vfqj1Pg9RAmUAQ&s"
+      },
+      {
+        id: 298,
+        category: "Household Essentials",
+        name: "Dettol Antiseptic Liquid (Big)",
+        price: 6000,
+        unit: "per bottle",
+        img: "https://www.dettol.com.ng/static/aef22e4cfc6d6df833efda9d0e214379/630fb/dettol-asl-large.png"
+      },
+      {
+        id: 299,
+        category: "Household Essentials",
+        name: "Dettol Antiseptic Liquid (Medium)",
+        price: 3500,
+        unit: "per bottle",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTc0hpLundP629D_chHqMPSA9Tl4hjrvbyalQ&s"
+      },
+      {
+        id: 300,
+        category: "Household Essentials",
+        name: "Dettol Antiseptic Liquid (Small)",
+        price: 2000,
+        unit: "per bottle",
+        img: "https://healthplusnigeria.com/cdn/shop/files/Dettol-Antiseptic-Disinfectant-165ml_grande.jpg?v=1751069491"
+      },
+      {
+        category: "Household Essentials",
+        name: "Tetmosol Antiseptic",
+        price: 5000,
+        unit: "per bottle",
+        img: "https://www-konga-com-res.cloudinary.com/f_auto,fl_lossy,dpr_3.0,q_auto/media/catalog/product/F/H/227842_1741469107.jpg"
+      },
+      {
+        category: "Household Essentials",
+        name: "Premier Antiseptic",
+        price: 6000,
+        unit: "per bottle",
+        img: "https://edgedirect2u.com.ng/storage/app/public/product/2022-12-17-639da6663b820.png"
+      },
+      {
+        id: 301,
+        category: "Household Essentials",
+        name: "Dettol Soap (Even Tone)",
+        price: 2000,
+        unit: "per bar",
+        img: "https://phx-dettol-ng-prd.gcp-husky-2.rbcloud.io/media/gfcdk23f/dettol-even-tone.png"
+      },
+      {
+        id: 302,
+        category: "Household Essentials",
+        name: "Dettol Soap (Original)",
+        price: 1000,
+        unit: "per bar",
+        img: "https://www.supermart.ng/cdn/shop/products/sprnw1395.png?v=1688289215"
+      },
+      {
+        id: 303,
+        category: "Household Essentials",
+        name: "Savlon Antiseptic",
+        price: 1500,
+        unit: "per bottle",
+        img: "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/67/2246621/1.jpg?3768"
+      },
+      {
+        id: 304,
+        category: "Household Essentials",
+        name: "TCP Liquid",
+        price: 1000,
+        unit: "per bottle",
+        img: "https://www.supermart.ng/cdn/shop/files/drin418.jpg?v=1690412373"
+      },
+      {
+        id: 305,
+        category: "Household Essentials",
+        name: "Hypo Bleach",
+        price: 1500,
+        unit: "per bottle",
+        img: "https://shoprite.ng/wp-content/uploads/2023/02/p51.jpg"
+      },
+      {
+        id: 306,
+        category: "Household Essentials",
+        name: "Hypo Toilet Cleaner",
+        price: 1500,
+        unit: "per bottle",
+        img: "https://ng.jumia.is/unsafe/fit-in/500x500/filters:fill(white)/product/92/2634883/1.jpg?6726"
+      },
+      {
+        id: 307,
+        category: "Household Essentials",
+        name: "Tissue Paper (Softwave Jumbo)",
+        price: 500,
+        unit: "per roll",
+        img: "https://waziri.ng/wp-content/uploads/2023/12/Softwave-Jumbo-Toilet-Tissue-Paper-x-12-rolls-1.jpg"
+      },
+      {
+        category: "Cosmetics",
+        name: "Goya Olive Oil",
+        price: 2000,
+        unit: "per bottle",
+        img: "https://shoptohouse.com/wp-content/uploads/2024/02/Goya-Olive-Oil-Plastic.png"
+      },
+      {
+        category: "Cosmetics",
+        name: "Goya Olive Oil Bottle",
+        price: 2500,
+        unit: "per bottle",
+        img: "https://airmedng.com/wp-content/uploads/2024/02/Goya-Extra-Virgin-Olive-Oil-500ml.jpg"
+      },
+      {
+        category: "Cosmetics",
+        name: "Blueseal Vaseline Big",
+        price: 3500,
+        unit: "per jar",
+        img: "https://lagmart.com/wp-content/uploads/2022/07/1-4-1.jpg"
+      },
+      {
+        category: "Cosmetics",
+        name: "Blueseal Vaseline Medium",
+        price: 2500,
+        unit: "per jar",
+        img: "https://kudyunusbislar.com.ng/wp-content/uploads/2021/11/Vaseline-Blue-Seal-Pure-Petroleum-Jelly-250ml.jpg"
+      },
+      {
+        category: "Cosmetics",
+        name: "Blueseal Vaseline Small",
+        price: 1000,
+        unit: "per jar",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUoborvFLRGqcO-1ZBW5pUQG9ZKLvCCxKXYuUmcdmh11Om_WqJG21DWFSLqHaHFeCoiQU&usqp=CAU"
+      },
+      {
+        category: "Cosmetics",
+        name: "Passion Powder",
+        price: 1000,
+        unit: "per pack",
+        img: "https://ng.jumia.is/unsafe/fit-in/300x300/filters:fill(white)/product/28/5659141/1.jpg?4777"
+      },
+      {
+        category: "Cosmetics",
+        name: "Veetgold Oil Tomato",
+        price: 3500,
+        unit: "per bottle",
+        img: "https://shopmamatega.com/cdn/shop/products/V1024357.png?v=1702347239"
+      },
+      {
+        category: "Cosmetics",
+        name: "Collagen Face Serum",
+        price: 2000,
+        unit: "per bottle",
+        img: "https://centralbeautyhub.com/wp-content/uploads/2024/12/Try-me-collagen-snail-face-serum-30g-front-scaled.jpg"
+      },
+      {
+        category: "Cosmetics",
+        name: "VC Cream",
+        price: 5000,
+        unit: "per container",
+        img: "https://m.media-amazon.com/images/I/51KZlghPj0L.jpg"
+      },
+      {
+        category: "Cosmetics",
+        name: "Extreme White Cream",
+        price: 6000,
+        unit: "per container",
+        img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRY0ipO5NEHirVhDA94ASDeftTZNbHPiryijMcBk34ehSTwGdUvODs_ltNi1FjjT8iUwfU&usqp=CAU"
+      },
+      {
+        category: "Cosmetics",
+        name: "Skin Doctor Cream",
+        price: 6000,
+        unit: "per container",
+        img: "https://albassitmart.com/wp-content/uploads/2023/10/115955-scaled.jpg"
+      },
+      {
+        category: "Cosmetics",
+        name: "X7 Cream Carrot",
+        price: 6000,
+        unit: "per container",
+        img: "https://skinol.com.ng/wp-content/uploads/2023/01/192294_1634732474.webp"
+      },
+      {
+        category: "Cosmetics",
+        name: "Pure Carrot Cream",
+        price: 7500,
+        unit: "per container",
+        img: "https://shopmamatega.com/cdn/shop/products/714084868516.png?v=1702331095"
+      },
+      {
+        category: "Cosmetics",
+        name: "Pure Carrot Halfcaste",
+        price: 7500,
+        unit: "per container",
+        img: "https://www.supermart.ng/cdn/shop/files/spasho933_39c37b69-1391-4071-8592-3e0740229f50.jpg?v=1738322898"
+      }
+    ];
+    
+    // DOM Elements
+    const productsGrid = document.getElementById('productsGrid');
+    const cartBtn = document.getElementById('cartBtn');
+    const cartSidebar = document.getElementById('cartSidebar');
+    const closeCartBtn = document.getElementById('closeCartBtn');
+    const cartItems = document.getElementById('cartItems');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotal = document.getElementById('cartTotal');
+    const cartSubtotal = document.getElementById('cartSubtotal');
+    const deliveryFee = document.getElementById('deliveryFee');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+    const continueShoppingBtn = document.getElementById('continueShoppingBtn');
+    const searchInput = document.getElementById('searchInput');
+    const categoryButtons = document.querySelectorAll('.categoryBtn');
+    const wishlistBtn = document.getElementById('wishlistBtn');
+    const wishlistSidebar = document.getElementById('wishlistSidebar');
+    const closeWishlistBtn = document.getElementById('closeWishlistBtn');
+    const wishlistItems = document.getElementById('wishlistItems');
+    const wishlistCount = document.getElementById('wishlistCount');
+    const mobileWishlistCount = document.getElementById('mobileWishlistCount');
+    const addAllToCartBtn = document.getElementById('addAllToCartBtn');
+    const userAccountBtn = document.getElementById('userAccountBtn');
+    const mobileAccountBtn = document.getElementById('mobileAccountBtn');
+    const userAccountModal = document.getElementById('userAccountModal');
+    const closeAccountModalBtn = document.getElementById('closeAccountModalBtn');
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const tabContents = document.querySelectorAll('.tab-content');
+    const darkModeToggle = document.getElementById('darkModeToggle');
+    const mobileDarkModeToggle = document.getElementById('mobileDarkModeToggle');
+    const menuBtn = document.getElementById('menuBtn');
+    const closeMenuBtn = document.getElementById('closeMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const searchToggle = document.getElementById('searchToggle');
+    const desktopSearch = document.getElementById('desktopSearch');
+    const mobileSearch = document.getElementById('mobileSearch');
+    const notification = document.getElementById('notification');
+    const notificationText = document.getElementById('notification-text');
+    const quickViewModal = document.getElementById('quickViewModal');
+    const closeQuickViewBtn = document.getElementById('closeQuickViewBtn');
+    const quickViewContent = document.getElementById('quickViewContent');
+    const backToTop = document.getElementById('backToTop');
+    const minPrice = document.getElementById('minPrice');
+    const maxPrice = document.getElementById('maxPrice');
+    const minPriceValue = document.getElementById('minPriceValue');
+    const maxPriceValue = document.getElementById('maxPriceValue');
+    const sortOptions = document.getElementById('sortOptions');
+    const resetFilters = document.getElementById('resetFilters');
+    const loadMoreBtn = document.getElementById('loadMoreBtn');
+    const productCount = document.getElementById('productCount');
+    const totalProducts = document.getElementById('totalProducts');
+    const faqToggles = document.querySelectorAll('.faq-toggle');
+    const recentlyViewedContainer = document.getElementById('recentlyViewed');
+    const shopNowBtn = document.getElementById('shopNowBtn');
+    const viewDealsBtn = document.getElementById('viewDealsBtn');
+    
+    // State
+    let cart = {};
+    let wishlist = {};
+    let currentCategory = "All";
+    let currentSearchTerm = "";
+    let currentSort = "featured";
+    let productsToShow = 9;
+    let minPriceFilter = 0;
+    let maxPriceFilter = 50000;
+    let ratingFilters = [];
+    let specialFilters = {
+      onSale: false,
+      newArrivals: false,
+      freeDelivery: false
+    };
+    let recentlyViewed = JSON.parse(localStorage.getItem('recentlyViewed')) || [];
+    
+    // Initialize
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      updateCartUI();
+      updateWishlistUI();
+      startCountdown();
+      setupEventListeners();
+      checkDarkMode();
+      updateProductCount();
+      updateRecentlyViewed();
+    });
+    
+    // Setup Event Listeners
+    function setupEventListeners() {
+      // Cart
+      cartBtn.addEventListener('click', () => {
+        cartSidebar.classList.add('open');
+        // Close wishlist if open
+        wishlistSidebar.classList.remove('open');
+      });
+      
+      closeCartBtn.addEventListener('click', () => {
+        cartSidebar.classList.remove('open');
+      });
+      
+      continueShoppingBtn.addEventListener('click', () => {
+        cartSidebar.classList.remove('open');
+      });
+      
+      // Wishlist
+      wishlistBtn.addEventListener('click', () => {
+        wishlistSidebar.classList.add('open');
+        // Close cart if open
+        cartSidebar.classList.remove('open');
+      });
+      
+      document.getElementById('mobileWishlistBtn').addEventListener('click', () => {
+        wishlistSidebar.classList.add('open');
+        mobileMenu.classList.add('hidden');
+      });
+      
+      closeWishlistBtn.addEventListener('click', () => {
+        wishlistSidebar.classList.remove('open');
+      });
+      
+      addAllToCartBtn.addEventListener('click', addAllWishlistToCart);
+      
+      // User Account
+      userAccountBtn.addEventListener('click', () => {
+        userAccountModal.classList.add('show');
+      });
+      
+      mobileAccountBtn.addEventListener('click', () => {
+        userAccountModal.classList.add('show');
+        mobileMenu.classList.add('hidden');
+      });
+      
+      closeAccountModalBtn.addEventListener('click', () => {
+        userAccountModal.classList.remove('show');
+      });
+      
+      // Tab switching
+      tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          const tabId = button.getAttribute('data-tab');
+          tabButtons.forEach(btn => btn.classList.remove('active'));
+          tabContents.forEach(content => content.classList.remove('active'));
+          
+          button.classList.add('active');
+          document.getElementById(`${tabId}Tab`).classList.add('active');
+        });
+      });
+      
+      // Dark mode
+      darkModeToggle.addEventListener('click', toggleDarkMode);
+      mobileDarkModeToggle.addEventListener('click', toggleDarkMode);
+      
+      // Mobile menu
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.remove('hidden');
+      });
+      
+      closeMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+      
+      // Search
+      searchToggle.addEventListener('click', () => {
+        desktopSearch.classList.toggle('hidden');
+      });
+      
+      searchInput.addEventListener('input', (e) => {
+        currentSearchTerm = e.target.value;
+        renderProducts();
+      });
+      
+      // Category filter
+      categoryButtons.forEach(button => {
+        button.addEventListener('click', () => {
+          currentCategory = button.getAttribute('data-category');
+          categoryButtons.forEach(btn => btn.classList.remove('active', 'bg-green-600', 'text-white'));
+          button.classList.add('active', 'bg-green-600', 'text-white');
+          renderProducts();
+        });
+      });
+      
+      // Price filter
+      minPrice.addEventListener('input', (e) => {
+        minPriceFilter = parseInt(e.target.value);
+        minPriceValue.textContent = minPriceFilter;
+        if (minPriceFilter > maxPriceFilter) {
+          maxPriceFilter = minPriceFilter;
+          maxPrice.value = maxPriceFilter;
+          maxPriceValue.textContent = maxPriceFilter;
+        }
+        renderProducts();
+      });
+      
+      maxPrice.addEventListener('input', (e) => {
+        maxPriceFilter = parseInt(e.target.value);
+        maxPriceValue.textContent = maxPriceFilter;
+        if (maxPriceFilter < minPriceFilter) {
+          minPriceFilter = maxPriceFilter;
+          minPrice.value = minPriceFilter;
+          minPriceValue.textContent = minPriceFilter;
+        }
+        renderProducts();
+      });
+      
+      // Sort options
+      sortOptions.addEventListener('change', (e) => {
+        currentSort = e.target.value;
+        renderProducts();
+      });
+      
+      // Reset filters
+      resetFilters.addEventListener('click', () => {
+        minPriceFilter = 0;
+        maxPriceFilter = 50000;
+        minPrice.value = 0;
+        maxPrice.value = 50000;
+        minPriceValue.textContent = 0;
+        maxPriceValue.textContent = 50000;
+        sortOptions.value = 'featured';
+        currentSort = 'featured';
+        
+        // Reset special filters
+        document.querySelectorAll('input[type="checkbox"]:not([value])').forEach(checkbox => {
+          checkbox.checked = false;
+        });
+        specialFilters = {
+          onSale: false,
+          newArrivals: false,
+          freeDelivery: false
+        };
+        
+        renderProducts();
+      });
+      
+      // Special filters
+      document.querySelectorAll('input[type="checkbox"]:not([value])').forEach(checkbox => {
+        checkbox.addEventListener('change', (e) => {
+          const index = Array.from(checkbox.parentNode.parentNode.children).indexOf(checkbox.parentNode);
+          if (index === 0) specialFilters.onSale = e.target.checked;
+          else if (index === 1) specialFilters.newArrivals = e.target.checked;
+          else if (index === 2) specialFilters.freeDelivery = e.target.checked;
+          renderProducts();
+        });
+      });
+      
+      // Load more
+      loadMoreBtn.addEventListener('click', () => {
+        productsToShow += 9;
+        renderProducts();
+      });
+      
+      // FAQ toggles
+      faqToggles.forEach(toggle => {
+        toggle.addEventListener('click', () => {
+          const content = toggle.nextElementSibling;
+          const icon = toggle.querySelector('i');
+          
+          content.classList.toggle('hidden');
+          icon.classList.toggle('fa-chevron-down');
+          icon.classList.toggle('fa-chevron-up');
+        });
+      });
+      
+      // Quick view close
+      closeQuickViewBtn.addEventListener('click', () => {
+        quickViewModal.classList.remove('show');
+      });
+      
+      // Back to top
+      window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+          backToTop.classList.remove('hidden');
+        } else {
+          backToTop.classList.add('hidden');
+        }
+      });
+      
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+      });
+      
+      // Shop Now and View Deals buttons
+      shopNowBtn.addEventListener('click', () => {
+        document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+      });
+      
+      viewDealsBtn.addEventListener('click', () => {
+        document.getElementById('deals').scrollIntoView({ behavior: 'smooth' });
+      });
+      
+      // Checkout button with Paystack
+      checkoutBtn.addEventListener('click', () => {
+        const totalAmount = parseInt(cartTotal.textContent.replace(/,/g, ''));
+        if (!totalAmount || totalAmount <= 0) {
+          showNotification('Cart is empty', 'error');
+          return;
+        }
+        
+        const amountInKobo = totalAmount * 100;
+        let handler = PaystackPop.setup({
+          key: 'pk_test_01e023bf1b60d4ef8d9686b59714c7034aac24bb', // Use live key for production
+          email: 'customer@example.com', // You can make this dynamic
+          amount: amountInKobo,
+          currency: 'NGN',
+          ref: 'PGM-' + Math.floor(Math.random() * 1000000000 + 1),
+          callback: function(response) {
+            showNotification('✅ Payment successful! Reference: ' + response.reference, 'success');
+            cart = {};
+            updateCartUI();
+            cartSidebar.classList.remove('open');
+          },
+          onClose: function() {
+            showNotification('❌ Payment cancelled.', 'error');
+          }
+        });
+        handler.openIframe();
+      });
+    }
+    
+    // Render Products
+    function renderProducts() {
+      productsGrid.innerHTML = '';
+      
+      // Create a copy of products array for filtering
+      let filteredProducts = [...products];
+      
+      // Category filter
+      if (currentCategory !== "All") {
+        filteredProducts = filteredProducts.filter(p => p.category === currentCategory);
+      }
+      
+      // Search filter
+      if (currentSearchTerm) {
+        filteredProducts = filteredProducts.filter(p =>
+          p.name.toLowerCase().includes(currentSearchTerm.toLowerCase())
+        );
+      }
+      
+      // Price filter
+      filteredProducts = filteredProducts.filter(p => 
+        p.price >= minPriceFilter && p.price <= maxPriceFilter
+      );
+      
+      // Special filters
+      if (specialFilters.freeDelivery) {
+        filteredProducts = filteredProducts.filter(p => p.price >= 100000);
+      }
+      
+      // Sort products
+      switch (currentSort) {
+        case 'price-low':
+          filteredProducts.sort((a, b) => a.price - b.price);
+          break;
+        case 'price-high':
+          filteredProducts.sort((a, b) => b.price - a.price);
+          break;
+        case 'name':
+          filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+          break;
+        case 'newest':
+          // Implementation would depend on how product dates are stored
+          break;
+        default:
+          // Featured - default order
+          break;
+      }
+      
+      // Limit products to show
+      const productsToDisplay = filteredProducts.slice(0, productsToShow);
+      
+      // Update product count
+      productCount.textContent = productsToDisplay.length;
+      totalProducts.textContent = filteredProducts.length;
+      
+      // Show/hide load more button
+      if (productsToDisplay.length >= filteredProducts.length) {
+        loadMoreBtn.classList.add('hidden');
+      } else {
+        loadMoreBtn.classList.remove('hidden');
+      }
+      
+      if (productsToDisplay.length === 0) {
+        productsGrid.innerHTML = `
+          <div class="col-span-full text-center py-10">
+            <i class="fas fa-search text-4xl text-gray-400 mb-4"></i>
+            <p class="text-gray-600">No products found matching your criteria.</p>
+            <button class="mt-4 text-green-600 hover:text-green-800" onclick="resetFilters.click()">
+              Reset Filters
+            </button>
+          </div>
+        `;
+        return;
+      }
+      
+      // Render products
+      productsToDisplay.forEach(product => {
+        const card = document.createElement('div');
+        card.className = 'product-card border rounded-lg shadow hover:shadow-lg transition p-4 flex flex-col relative';
+        
+        // Check if product is in wishlist
+        const isInWishlist = wishlist[product.id];
+        
+        card.innerHTML = `
+          <div class="wishlist-btn ${isInWishlist ? 'active' : ''}" data-id="${product.id}">
+            <i class="${isInWishlist ? 'fas' : 'far'} fa-heart"></i>
+          </div>
+          <div class="zoom-container mb-4 rounded-lg overflow-hidden h-48" data-id="${product.id}">
+            <img src="${product.img}" alt="${product.name}" loading="lazy" class="w-full h-full object-cover" />
+          </div>
+          <h3 class="font-semibold text-lg mb-1">${product.name}</h3>
+          <p class="text-gray-600 text-sm mb-2">${product.category}</p>
+          <p class="text-green-700 font-bold mb-3">₦${product.price.toLocaleString()} <span class="text-gray-600 text-sm font-normal">/ ${product.unit}</span></p>
+          <div class="flex gap-2 mt-auto">
+            <button data-id="${product.id}" class="addToCartBtn flex-1 bg-green-600 text-white py-2 rounded hover:bg-green-700 transition">
+              <i class="fas fa-shopping-cart mr-1"></i> Add to Cart
+            </button>
+            <button data-id="${product.id}" class="quickViewBtn bg-gray-200 hover:bg-gray-300 text-gray-700 p-2 rounded transition">
+              <i class="fas fa-eye"></i>
+            </button>
+          </div>
+        `;
+        
+        productsGrid.appendChild(card);
+      });
+      
+      // Attach event listeners
+      document.querySelectorAll('.addToCartBtn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = parseInt(btn.getAttribute('data-id'));
+          addToCart(id);
+        });
+      });
+      
+      document.querySelectorAll('.wishlist-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = parseInt(btn.getAttribute('data-id'));
+          toggleWishlist(id);
+        });
+      });
+      
+      document.querySelectorAll('.quickViewBtn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = parseInt(btn.getAttribute('data-id'));
+          showQuickView(id);
+        });
+      });
+      
+      document.querySelectorAll('.zoom-container').forEach(container => {
+        container.addEventListener('click', function() {
+          this.classList.toggle('zoomed');
+        });
+      });
+    }
+    
+    // Cart Functions
+    function addToCart(productId) {
+      if (cart[productId]) {
+        cart[productId].quantity++;
+      } else {
+        const product = products.find(p => p.id === productId);
+        cart[productId] = { ...product, quantity: 1 };
+      }
+      updateCartUI();
+      showNotification('Item added to cart!', 'success');
+    }
+    
+    function removeFromCart(productId) {
+      delete cart[productId];
+      updateCartUI();
+      showNotification('Item removed from cart', 'info');
+    }
+    
+    function changeQuantity(productId, delta) {
+      if (!cart[productId]) return;
+      cart[productId].quantity += delta;
+      if (cart[productId].quantity <= 0) {
+        removeFromCart(productId);
+      } else {
+        updateCartUI();
+      }
+    }
+    
+    function updateCartUI() {
+      cartItems.innerHTML = '';
+      const cartEntries = Object.values(cart);
+      
+      if (cartEntries.length === 0) {
+        cartItems.innerHTML = `
+          <div class="text-center py-8">
+            <i class="fas fa-shopping-cart text-4xl text-gray-400 mb-4"></i>
+            <p class="text-gray-600">Your cart is empty.</p>
+          </div>
+        `;
+        checkoutBtn.disabled = true;
+        cartCount.textContent = 0;
+        cartSubtotal.textContent = '0';
+        cartTotal.textContent = '0';
+        deliveryFee.textContent = '₦0';
+        return;
+      }
+      
+      checkoutBtn.disabled = false;
+      
+      let subtotal = 0;
+      
+      cartEntries.forEach(item => {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'flex items-center mb-4 border-b pb-4';
+        itemDiv.innerHTML = `
+          <img src="${item.img}" alt="${item.name}" class="w-16 h-16 object-cover rounded mr-3">
+          <div class="flex-1">
+            <p class="font-semibold">${item.name}</p>
+            <p class="text-sm text-gray-600">₦${item.price.toLocaleString()} x ${item.quantity}</p>
+          </div>
+          <div class="text-right">
+            <p class="font-semibold">₦${(item.price * item.quantity).toLocaleString()}</p>
+            <div class="flex items-center mt-1">
+              <button data-id="${item.id}" class="decreaseQty text-gray-600 hover:text-gray-900 w-6 h-6 flex items-center justify-center">
+                <i class="fas fa-minus text-xs"></i>
+              </button>
+              <span class="mx-2 w-6 text-center">${item.quantity}</span>
+              <button data-id="${item.id}" class="increaseQty text-gray-600 hover:text-gray-900 w-6 h-6 flex items-center justify-center">
+                <i class="fas fa-plus text-xs"></i>
+              </button>
+              <button data-id="${item.id}" class="removeItem text-red-600 hover:text-red-800 ml-2 w-6 h-6 flex items-center justify-center">
+                <i class="fas fa-trash text-xs"></i>
+              </button>
+            </div>
+          </div>
+        `;
+        cartItems.appendChild(itemDiv);
+        
+        subtotal += item.price * item.quantity;
+      });
+      
+      // Calculate delivery fee
+      const delivery = subtotal >= 100000 ? 0 : 1000;
+      const total = subtotal + delivery;
+      
+      // Update UI
+      cartCount.textContent = cartEntries.reduce((acc, item) => acc + item.quantity, 0);
+      cartSubtotal.textContent = subtotal.toLocaleString();
+      deliveryFee.textContent = `₦${delivery.toLocaleString()}`;
+      cartTotal.textContent = total.toLocaleString();
+      
+      // Add listeners
+      document.querySelectorAll('.decreaseQty').forEach(btn => {
+        btn.addEventListener('click', () => {
+          changeQuantity(parseInt(btn.getAttribute('data-id')), -1);
+        });
+      });
+      
+      document.querySelectorAll('.increaseQty').forEach(btn => {
+        btn.addEventListener('click', () => {
+          changeQuantity(parseInt(btn.getAttribute('data-id')), 1);
+        });
+      });
+      
+      document.querySelectorAll('.removeItem').forEach(btn => {
+        btn.addEventListener('click', () => {
+          removeFromCart(parseInt(btn.getAttribute('data-id')));
+        });
+      });
+    }
+    
+    // Wishlist Functions
+    function toggleWishlist(productId) {
+      if (wishlist[productId]) {
+        delete wishlist[productId];
+        showNotification('Item removed from wishlist', 'info');
+      } else {
+        const product = products.find(p => p.id === productId);
+        wishlist[productId] = { ...product };
+        showNotification('Item added to wishlist!', 'success');
+      }
+      updateWishlistUI();
+      renderProducts(); // Re-render to update wishlist button states
+    }
+    
+    function updateWishlistUI() {
+      wishlistItems.innerHTML = '';
+      const wishlistEntries = Object.values(wishlist);
+      
+      if (wishlistEntries.length === 0) {
+        wishlistItems.innerHTML = `
+          <div class="text-center py-8">
+            <i class="far fa-heart text-4xl text-gray-400 mb-4"></i>
+            <p class="text-gray-600">Your wishlist is empty.</p>
+          </div>
+        `;
+        addAllToCartBtn.disabled = true;
+        wishlistCount.textContent = 0;
+        mobileWishlistCount.textContent = 0;
+        return;
+      }
+      
+      addAllToCartBtn.disabled = false;
+      
+      wishlistEntries.forEach(item => {
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'flex items-center mb-4 border-b pb-4';
+        itemDiv.innerHTML = `
+          <img src="${item.img}" alt="${item.name}" class="w-16 h-16 object-cover rounded mr-3">
+          <div class="flex-1">
+            <p class="font-semibold">${item.name}</p>
+            <p class="text-green-700 font-bold">₦${item.price.toLocaleString()}</p>
+          </div>
+          <div class="flex flex-col space-y-2">
+            <button data-id="${item.id}" class="addToCartFromWishlist bg-green-600 text-white p-2 rounded hover:bg-green-700 transition">
+              <i class="fas fa-shopping-cart"></i>
+            </button>
+            <button data-id="${item.id}" class="removeFromWishlist text-red-600 hover:text-red-800 p-2 rounded transition">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        `;
+        wishlistItems.appendChild(itemDiv);
+      });
+      
+      // Update count
+      wishlistCount.textContent = wishlistEntries.length;
+      mobileWishlistCount.textContent = wishlistEntries.length;
+      
+      // Add listeners
+      document.querySelectorAll('.addToCartFromWishlist').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = parseInt(btn.getAttribute('data-id'));
+          addToCart(id);
+        });
+      });
+      
+      document.querySelectorAll('.removeFromWishlist').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = parseInt(btn.getAttribute('data-id'));
+          toggleWishlist(id);
+        });
+      });
+    }
+    
+    function addAllWishlistToCart() {
+      Object.keys(wishlist).forEach(id => {
+        addToCart(parseInt(id));
+      });
+      wishlistSidebar.classList.remove('open');
+      cartSidebar.classList.add('open');
+    }
+    
+    // Recently Viewed Functions
+    function addToRecentlyViewed(productId) {
+      // Remove if already exists
+      recentlyViewed = recentlyViewed.filter(id => id !== productId);
+      
+      // Add to beginning
+      recentlyViewed.unshift(productId);
+      
+      // Keep only last 5 items
+      if (recentlyViewed.length > 5) {
+        recentlyViewed = recentlyViewed.slice(0, 5);
+      }
+      
+      // Save to localStorage
+      localStorage.setItem('recentlyViewed', JSON.stringify(recentlyViewed));
+      
+      // Update UI
+      updateRecentlyViewed();
+    }
+    
+    function updateRecentlyViewed() {
+      if (recentlyViewed.length === 0) {
+        recentlyViewedContainer.innerHTML = `
+          <div class="text-center text-gray-500 py-4">
+            <p>No recently viewed items</p>
+          </div>
+        `;
+        return;
+      }
+      
+      recentlyViewedContainer.innerHTML = '';
+      
+      recentlyViewed.forEach(productId => {
+        const product = products.find(p => p.id === productId);
+        if (!product) return;
+        
+        const itemDiv = document.createElement('div');
+        itemDiv.className = 'flex items-center';
+        itemDiv.innerHTML = `
+          <img src="${product.img}" alt="${product.name}" class="w-16 h-16 object-cover rounded mr-3">
+          <div>
+            <p class="font-medium">${product.name}</p>
+            <p class="text-green-700 font-bold">₦${product.price.toLocaleString()}</p>
+          </div>
+        `;
+        recentlyViewedContainer.appendChild(itemDiv);
+      });
+    }
+    
+    // Quick View
+    function showQuickView(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      
+      // Add to recently viewed
+      addToRecentlyViewed(productId);
+      
+      quickViewContent.innerHTML = `
+        <div class="zoom-container rounded-lg overflow-hidden">
+          <img src="${product.img}" alt="${product.name}" class="w-full h-80 object-contain" />
+        </div>
+        <div>
+          <h2 class="text-2xl font-bold mb-2">${product.name}</h2>
+          <p class="text-gray-600 mb-4">${product.category}</p>
+          <p class="text-2xl font-bold text-green-700 mb-4">₦${product.price.toLocaleString()} <span class="text-gray-600 text-lg font-normal">/ ${product.unit}</span></p>
+          <p class="text-gray-700 mb-6">
+            Fresh and high-quality ${product.name.toLowerCase()} sourced directly from trusted suppliers. 
+            Perfect for your daily needs and guaranteed to add flavor to your meals.
+          </p>
+          <div class="flex gap-3">
+            <button data-id="${product.id}" class="addToCartBtnQuickView flex-1 bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition">
+              <i class="fas fa-shopping-cart mr-2"></i> Add to Cart
+            </button>
+            <button data-id="${product.id}" class="wishlistBtnQuickView bg-gray-200 hover:bg-gray-300 text-gray-700 p-3 rounded-lg transition">
+              <i class="far fa-heart"></i>
+            </button>
+          </div>
+          <div class="mt-6 pt-6 border-t">
+            <h3 class="font-semibold mb-2">Product Details</h3>
+            <ul class="text-gray-600 space-y-1">
+              <li><span class="font-medium">Category:</span> ${product.category}</li>
+              <li><span class="font-medium">Unit:</span> ${product.unit}</li>
+              <li><span class="font-medium">Availability:</span> In Stock</li>
+              <li><span class="font-medium">Delivery:</span> ${product.price >= 100000 ? 'Free' : '₦1,000'}</li>
+            </ul>
+          </div>
+        </div>
+      `;
+      
+      quickViewModal.classList.add('show');
+      
+      // Add event listeners
+      document.querySelector('.addToCartBtnQuickView').addEventListener('click', () => {
+        addToCart(productId);
+        quickViewModal.classList.remove('show');
+      });
+      
+      document.querySelector('.wishlistBtnQuickView').addEventListener('click', () => {
+        toggleWishlist(productId);
+        const btn = document.querySelector('.wishlistBtnQuickView i');
+        btn.classList.toggle('far');
+        btn.classList.toggle('fas');
+      });
+      
+      // Setup zoom
+      document.querySelector('.zoom-container').addEventListener('click', function() {
+        this.classList.toggle('zoomed');
+      });
+    }
+    
+    // Dark Mode
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+      
+      // Update icons
+      const icon = darkModeToggle.querySelector('i');
+      const mobileIcon = mobileDarkModeToggle.querySelector('i');
+      
+      if (document.body.classList.contains('dark-mode')) {
+        icon.classList.remove('fa-moon');
+        icon.classList.add('fa-sun');
+        mobileIcon.classList.remove('fa-moon');
+        mobileIcon.classList.add('fa-sun');
+      } else {
+        icon.classList.remove('fa-sun');
+        icon.classList.add('fa-moon');
+        mobileIcon.classList.remove('fa-sun');
+        mobileIcon.classList.add('fa-moon');
+      }
+    }
+    
+    function checkDarkMode() {
+      const darkMode = localStorage.getItem('darkMode') === 'true';
+      if (darkMode) {
+        document.body.classList.add('dark-mode');
+        const icon = darkModeToggle.querySelector('i');
+        const mobileIcon = mobileDarkModeToggle.querySelector('i');
+        icon.classList.remove('fa-moon');
+        icon.classList.add('fa-sun');
+        mobileIcon.classList.remove('fa-moon');
+        mobileIcon.classList.add('fa-sun');
+      }
+    }
+    
+    // Countdown Timer
+    function startCountdown() {
+      // Set countdown to 24 hours from now
+      const countDownDate = new Date().getTime() + (24 * 60 * 60 * 1000);
+      
+      const timer = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = countDownDate - now;
+        
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+        
+        document.getElementById("hours").textContent = hours.toString().padStart(2, '0');
+        document.getElementById("minutes").textContent = minutes.toString().padStart(2, '0');
+        document.getElementById("seconds").textContent = seconds.toString().padStart(2, '0');
+        
+        if (distance < 0) {
+          clearInterval(timer);
+          document.getElementById("hours").textContent = "00";
+          document.getElementById("minutes").textContent = "00";
+          document.getElementById("seconds").textContent = "00";
+        }
+      }, 1000);
+    }
+    
+    // Notification
+    function showNotification(message, type = 'success') {
+      notificationText.textContent = message;
+      
+      // Update notification style based on type
+      notification.className = 'notification';
+      notification.classList.add('show');
+      
+      if (type === 'success') {
+        notification.style.borderLeftColor = '#10b981';
+        notification.querySelector('.notification-icon').innerHTML = '<i class="fas fa-check-circle"></i>';
+        notification.querySelector('.notification-icon').style.color = '#10b981';
+      } else if (type === 'error') {
+        notification.style.borderLeftColor = '#ef4444';
+        notification.querySelector('.notification-icon').innerHTML = '<i class="fas fa-exclamation-circle"></i>';
+        notification.querySelector('.notification-icon').style.color = '#ef4444';
+      } else if (type === 'info') {
+        notification.style.borderLeftColor = '#3b82f6';
+        notification.querySelector('.notification-icon').innerHTML = '<i class="fas fa-info-circle"></i>';
+        notification.querySelector('.notification-icon').style.color = '#3b82f6';
+      }
+      
+      // Auto hide after 3 seconds
+      setTimeout(() => {
+        notification.classList.remove('show');
+      }, 3000);
+    }
+    
+    // Update Product Count
+    function updateProductCount() {
+      totalProducts.textContent = products.length;
+    }
+    
+    // Service Worker - only register in production environments that support it
+    if ('serviceWorker' in navigator && 
+        !window.location.hostname.includes('stackblitz') && 
+        !window.location.hostname.includes('webcontainer') &&
+        window.location.protocol === 'https:') {
+      navigator.serviceWorker.register('/sw.js')
+        .then(reg => console.log('✅ Service Worker registered', reg))
+        .catch(err => console.error('❌ Service Worker registration failed', err));
+    } else {
+      console.log('Service Worker not supported in this environment');
+    }
+  </script> 
+  
+  <script src="https://js.paystack.co/v1/inline.js"></script>
+</body>
+</html>
